@@ -16,89 +16,55 @@
     <script src="nav.js"></script>
 
     <main>
-      <!-- Hero + Interactive Wind Tunnel -->
-      <section class="hero-grid">
-        <div>
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            Looking for postdoc &amp; fellowship opportunities
-          </div>
-
-          <h1 class="hero-title">
-            How physics shapes <em>animal locomotion</em>.
-          </h1>
-
-          <p class="hero-desc">
-            My interests are in the biomechanics of locomotion and how physical constraints shape form and function in animals.
-          </p>
-
-          <p class="hero-note">
-            Combining mathematical modelling, computational biomechanics, 3D wing parameterisation, and wind-tunnel experiments to understand flight and terrestrial movement.
-          </p>
-
-          <div class="btn-group">
-            <a class="btn btn-primary" href="research.html">
-              Explore Research
-              <span aria-hidden="true">→</span>
-            </a>
-            <a class="btn" href="https://tomrottier.com/cv/cv.pdf" target="_blank" rel="noopener">
-              Curriculum Vitae ↗
-            </a>
-            <button class="btn" id="copy-email-btn" type="button" title="Copy tomrottier@outlook.com">
-              Copy Email
-            </button>
-          </div>
+      <!-- Clean Editorial Hero -->
+      <section class="hero-simple">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Looking for postdoc &amp; fellowship funding opportunities
         </div>
 
-        <!-- Interactive Aerofoil Wind Tunnel -->
-        <div class="lab-panel" aria-label="Interactive 2D aerofoil wind tunnel demonstration">
-          <div class="lab-header">
-            <span class="lab-title-group">
-              <span class="lab-indicator" id="tunnel-indicator"></span>
-              <span>VIRTUAL WIND TUNNEL · NACA 4412</span>
-            </span>
-            <button class="btn btn-sm" id="tunnel-play-btn" type="button" aria-label="Pause or resume airflow">
-              Pause
-            </button>
-          </div>
+        <h1 class="hero-title">
+          Biomechanics of <em>locomotion</em>.
+        </h1>
 
-          <div class="lab-canvas-wrap" id="tunnel-wrap" style="height: 310px;">
-            <canvas id="tunnel-canvas" aria-label="Interactive airflow streamlines around a cambered aerofoil"></canvas>
-            <div class="canvas-hint">Move cursor vertically to pitch wing</div>
-          </div>
+        <p class="hero-desc">
+          My interests are in the biomechanics of locomotion and how physical constraints shape form and function in animals.
+        </p>
 
-          <div class="telemetry-strip">
-            <div class="telemetry-cell">
-              <span class="telemetry-label">Angle α</span>
-              <span class="telemetry-value" id="tel-aoa">6.0°</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-label">Lift C_L</span>
-              <span class="telemetry-value lift" id="tel-cl">1.04</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-label">Drag C_D</span>
-              <span class="telemetry-value drag" id="tel-cd">0.048</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-label">Glide L/D</span>
-              <span class="telemetry-value good" id="tel-ld">21.7</span>
-            </div>
-          </div>
+        <p class="hero-note">
+          PhD Aerospace Engineering (University of Manchester) — combining flight dynamics, aerodynamic wing modelling, computational biomechanics, and wind-tunnel experiments.
+        </p>
 
-          <div class="lab-controls">
-            <div class="control-field">
-              <label class="control-label" for="aoa-slider">
-                <span>Angle of attack (α)</span>
-                <strong id="aoa-readout">6.0° · Attached flow</strong>
-              </label>
-              <input type="range" id="aoa-slider" min="-6" max="22" step="0.5" value="6" />
-            </div>
-          </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="research.html">
+            Explore Research
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn" href="cv.html">
+            Curriculum Vitae
+          </a>
+          <a class="btn" href="contact.html">
+            Contact Me
+          </a>
+        </div>
+
+        <div class="profile-links-row" aria-label="Academic and developer profiles">
+          <a class="profile-chip" href="https://scholar.google.com/citations?user=XqSKilgAAAAJ&hl=en" target="_blank" rel="noopener">
+            Google Scholar ↗
+          </a>
+          <a class="profile-chip" href="https://www.researchgate.net/profile/Tom-Rottier-2" target="_blank" rel="noopener">
+            ResearchGate ↗
+          </a>
+          <a class="profile-chip" href="https://orcid.org/0000-0002-2679-0966" target="_blank" rel="noopener">
+            ORCID ↗
+          </a>
+          <a class="profile-chip" href="https://github.com/TomRottier" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
         </div>
       </section>
 
-      <!-- Featured Research Section -->
+      <!-- Selected Research Section -->
       <section class="reveal">
         <div class="section-head">
           <div>
@@ -111,24 +77,24 @@
         <div class="card-grid">
           <a class="research-card" href="research/flight-dynamics/index.html">
             <div class="card-media">
-              <span class="card-badge">Interactive Sim</span>
+              <span class="card-badge">Proc. R. Soc. A</span>
               <img src="research/flight-dynamics/fbd.svg" alt="Free-body diagram of a gliding bird showing lift, drag, and weight vectors" />
             </div>
             <div class="card-body">
               <h3>Flight dynamics of avian landings</h3>
               <p>
-                Can any unpowered flier land at zero speed? Exploring the trade-off between vertical flare paths, speed, distance, and leg mass.
+                Can any unpowered flier land at zero speed? Exploring the trade-off between vertical flight paths, speed, distance, and leg mass.
               </p>
               <div class="card-footer">
-                <span>Proc. R. Soc. A</span>
-                <span class="card-cta">Explore →</span>
+                <span>Avian Flight</span>
+                <span class="card-cta">Read more →</span>
               </div>
             </div>
           </a>
 
           <a class="research-card" href="research/wing-modelling/index.html">
             <div class="card-media">
-              <span class="card-badge">3D Model + Lab</span>
+              <span class="card-badge">Interactive 3D</span>
               <img src="research/wing-modelling/poster.webp" alt="3D rendered model of a snow goose wing" />
             </div>
             <div class="card-body">
@@ -145,7 +111,7 @@
 
           <a class="research-card" href="research/sprinting/index.html">
             <div class="card-media">
-              <span class="card-badge">Slow-Mo Study</span>
+              <span class="card-badge">J. Biomechanics</span>
               <img src="images/model.png" alt="Seven-segment computational sprinting biomechanics model" />
             </div>
             <div class="card-body">
@@ -154,7 +120,7 @@
                 Forward-dynamics simulations of a seven-segment runner reveal how elite swing-leg technique boosts top speed by 10%.
               </p>
               <div class="card-footer">
-                <span>J. Biomechanics</span>
+                <span>Slow-Mo Video</span>
                 <span class="card-cta">Watch sim →</span>
               </div>
             </div>
@@ -162,12 +128,12 @@
         </div>
       </section>
 
-      <!-- Open Source Tools & Quick Exploration -->
+      <!-- Open Source Tools & Dissemination -->
       <section class="reveal">
         <div class="section-head">
           <div>
-            <span class="eyebrow">02 · Software &amp; Dissemination</span>
-            <h2>Code, Papers &amp; Press</h2>
+            <span class="eyebrow">02 · Code, Papers &amp; Press</span>
+            <h2>Explore More</h2>
           </div>
         </div>
 
@@ -188,7 +154,7 @@
               <span class="tag tag-lift">Papers →</span>
             </div>
             <p>
-              Peer-reviewed articles on avian landing flight dynamics, wing aerodynamics, and human sprinting biomechanics.
+              Peer-reviewed articles on avian landing flight dynamics, gliding geckos, canine jumping, and human sprinting biomechanics.
             </p>
           </a>
 
@@ -204,382 +170,5 @@
         </div>
       </section>
     </main>
-
-    <script>
-      // Copy email button with feedback toast
-      document.getElementById("copy-email-btn").addEventListener("click", async () => {
-        const email = "tomrottier@outlook.com";
-        try {
-          await navigator.clipboard.writeText(email);
-          window.showToast("Copied tomrottier@outlook.com");
-        } catch (_) {
-          window.location.href = `mailto:${email}`;
-        }
-      });
-
-      // Interactive 2D Aerofoil Wind Tunnel Simulation
-      (() => {
-        const canvas = document.getElementById("tunnel-canvas");
-        const wrap = document.getElementById("tunnel-wrap");
-        const ctx = canvas.getContext("2d");
-        const slider = document.getElementById("aoa-slider");
-        const playBtn = document.getElementById("tunnel-play-btn");
-        const indicator = document.getElementById("tunnel-indicator");
-        const aoaReadout = document.getElementById("aoa-readout");
-        const telAoa = document.getElementById("tel-aoa");
-        const telCl = document.getElementById("tel-cl");
-        const telCd = document.getElementById("tel-cd");
-        const telLd = document.getElementById("tel-ld");
-
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let running = !reducedMotion;
-        playBtn.textContent = running ? "Pause" : "Play";
-
-        let width = 520;
-        let height = 310;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        let targetAoA = 6.0;
-        let currentAoA = 6.0;
-        let pointerActive = false;
-        let simTime = 0;
-
-        // Precompute NACA 4412 aerofoil coordinates (unit chord centered around quarter-chord)
-        const buildAirfoil = (m = 0.04, p = 0.4, t = 0.12, n = 48) => {
-          const upper = [];
-          const lower = [];
-          for (let i = 0; i <= n; i++) {
-            const beta = (Math.PI * i) / n;
-            const x = 0.5 * (1 - Math.cos(beta));
-            const yt =
-              5 *
-              t *
-              (0.2969 * Math.sqrt(x) -
-                0.126 * x -
-                0.3516 * x * x +
-                0.2843 * x * x * x -
-                0.1015 * x * x * x * x);
-            let yc = 0;
-            let dyc = 0;
-            if (x < p) {
-              yc = (m / (p * p)) * (2 * p * x - x * x);
-              dyc = ((2 * m) / (p * p)) * (p - x);
-            } else {
-              yc = (m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * x - x * x);
-              dyc = ((2 * m) / ((1 - p) * (1 - p))) * (p - x);
-            }
-            const theta = Math.atan(dyc);
-            upper.push({ x: x - 0.28 - yt * Math.sin(theta), y: -(yc + yt * Math.cos(theta)) });
-            lower.push({ x: x - 0.28 + yt * Math.sin(theta), y: -(yc - yt * Math.cos(theta)) });
-          }
-          return [...upper, ...lower.reverse()];
-        };
-        const foilPts = buildAirfoil();
-
-        // Flow tracer particles
-        const PARTICLE_COUNT = 135;
-        const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-          x: Math.random() * width,
-          y: ((i + 0.5) / PARTICLE_COUNT) * height,
-          baseY: ((i + 0.5) / PARTICLE_COUNT) * height,
-          vx: 2.6,
-          vy: 0,
-          age: Math.random() * 120,
-        }));
-
-        const resize = () => {
-          const rect = wrap.getBoundingClientRect();
-          width = Math.max(300, rect.width);
-          height = Math.max(250, rect.height);
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-        resize();
-        window.addEventListener("resize", resize);
-
-        // Aerodynamic polar model (realistic NACA 4412 + smooth post-stall drop)
-        const computeAero = (aoaDeg) => {
-          const stallDeg = 14.5;
-          const zeroLiftDeg = -4.0;
-          const rad = ((aoaDeg - zeroLiftDeg) * Math.PI) / 180;
-          let cl;
-          let cd;
-          let stallFactor = 0;
-
-          if (aoaDeg <= stallDeg) {
-            cl = Math.min(1.62, 5.2 * Math.sin(rad));
-            cd = 0.016 + 0.032 * cl * cl;
-          } else {
-            stallFactor = Math.min(1, (aoaDeg - stallDeg) / 7.5);
-            const peakCl = 5.2 * Math.sin(((stallDeg - zeroLiftDeg) * Math.PI) / 180);
-            cl = peakCl * (1 - 0.42 * stallFactor) + 0.35 * Math.sin((2 * aoaDeg * Math.PI) / 180) * stallFactor;
-            cd = 0.016 + 0.032 * peakCl * peakCl + 0.46 * stallFactor * stallFactor;
-          }
-          const ld = cl / cd;
-          return { cl, cd, ld, stallFactor };
-        };
-
-        const updateTelemetry = (aoaDeg, aero) => {
-          const stalled = aero.stallFactor > 0.15;
-          telAoa.textContent = `${aoaDeg.toFixed(1)}°`;
-          telCl.textContent = aero.cl.toFixed(2);
-          telCd.textContent = aero.cd.toFixed(3);
-          telLd.textContent = aero.ld.toFixed(1);
-          aoaReadout.textContent = `${aoaDeg.toFixed(1)}° · ${
-            stalled ? "Stall / separated wake" : "Attached flow"
-          }`;
-          indicator.style.background = stalled ? "var(--accent)" : "var(--accent-teal)";
-        };
-
-        // Velocity field around pitched aerofoil (doublet + bound vortex + stall wake)
-        const flowVelocity = (x, y, cx, cy, chord, aoaDeg, aero, t) => {
-          const U = 2.75;
-          const dx = x - cx;
-          const dy = y - cy;
-          const r2 = dx * dx + dy * dy;
-          const R = chord * 0.24;
-          const safeR2 = Math.max(r2, R * R * 1.15);
-
-          // Doublet displacement
-          const R2 = R * R;
-          const dux = -U * R2 * (dx * dx - dy * dy) / (safeR2 * safeR2);
-          const duy = -U * R2 * (2 * dx * dy) / (safeR2 * safeR2);
-
-          // Bound vortex circulation proportional to C_L
-          const gamma = aero.cl * chord * 0.48;
-          const vux = -(gamma * dy) / (2 * Math.PI * safeR2);
-          const vuy = (gamma * dx) / (2 * Math.PI * safeR2);
-
-          let vx = U + dux + vux;
-          let vy = duy + vuy;
-
-          // Downwash behind trailing edge
-          if (dx > chord * 0.15) {
-            const wakeY = Math.exp(-Math.pow((dy - Math.sin((aoaDeg * Math.PI) / 180) * chord * 0.15) / (chord * 0.45), 2));
-            vy += aero.cl * 0.24 * wakeY;
-            if (aero.stallFactor > 0.05) {
-              const swirl = Math.sin(dx * 0.09 - t * 6.5) * aero.stallFactor * 1.75 * wakeY;
-              vy += swirl;
-              vx -= aero.stallFactor * 0.95 * wakeY;
-            }
-          }
-          return { vx, vy };
-        };
-
-        const getColors = () => {
-          const s = getComputedStyle(document.documentElement);
-          return {
-            bg: s.getPropertyValue("--canvas-bg").trim() || "#fcfbf8",
-            grid: s.getPropertyValue("--canvas-grid").trim() || "rgba(20,25,35,0.06)",
-            ink: s.getPropertyValue("--ink").trim() || "#141923",
-            muted: s.getPropertyValue("--ink-muted").trim() || "#687387",
-            lift: s.getPropertyValue("--accent").trim() || "#c9422c",
-            drag: s.getPropertyValue("--accent-blue").trim() || "#2563a8",
-            teal: s.getPropertyValue("--accent-teal").trim() || "#0f766e",
-          };
-        };
-
-        const drawArrow = (x1, y1, x2, y2, color, label) => {
-          const dx = x2 - x1;
-          const dy = y2 - y1;
-          const len = Math.hypot(dx, dy);
-          if (len < 6) return;
-          const angle = Math.atan2(dy, dx);
-          ctx.save();
-          ctx.strokeStyle = color;
-          ctx.fillStyle = color;
-          ctx.lineWidth = 2.4;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-
-          const head = 8;
-          ctx.beginPath();
-          ctx.moveTo(x2, y2);
-          ctx.lineTo(x2 - head * Math.cos(angle - 0.45), y2 - head * Math.sin(angle - 0.45));
-          ctx.lineTo(x2 - head * Math.cos(angle + 0.45), y2 - head * Math.sin(angle + 0.45));
-          ctx.closePath();
-          ctx.fill();
-
-          if (label) {
-            ctx.font = '600 12px "JetBrains Mono", monospace';
-            ctx.fillText(label, x2 + (dx >= 0 ? 7 : -18), y2 + (dy >= 0 ? 14 : -6));
-          }
-          ctx.restore();
-        };
-
-        const render = () => {
-          const c = getColors();
-          const cx = width * 0.43;
-          const cy = height * 0.54;
-          const chord = Math.min(width * 0.34, 175);
-
-          currentAoA += (targetAoA - currentAoA) * 0.14;
-          const aero = computeAero(currentAoA);
-          updateTelemetry(currentAoA, aero);
-
-          // Background + instrument grid
-          ctx.fillStyle = c.bg;
-          ctx.fillRect(0, 0, width, height);
-
-          ctx.strokeStyle = c.grid;
-          ctx.lineWidth = 1;
-          const step = 32;
-          ctx.beginPath();
-          for (let gx = step; gx < width; gx += step) {
-            ctx.moveTo(gx, 0);
-            ctx.lineTo(gx, height);
-          }
-          for (let gy = step; gy < height; gy += step) {
-            ctx.moveTo(0, gy);
-            ctx.lineTo(width, gy);
-          }
-          ctx.stroke();
-
-          // Draw reference streamlines
-          const lineCount = 11;
-          ctx.lineWidth = 1.15;
-          for (let i = 0; i < lineCount; i++) {
-            let sx = 0;
-            let sy = ((i + 0.8) / (lineCount + 0.6)) * height;
-            ctx.beginPath();
-            ctx.moveTo(sx, sy);
-            for (let s = 0; s < 90; s++) {
-              const { vx, vy } = flowVelocity(sx, sy, cx, cy, chord, currentAoA, aero, simTime);
-              sx += vx * 2.4;
-              sy += vy * 2.4;
-              ctx.lineTo(sx, sy);
-              if (sx > width + 10) break;
-            }
-            ctx.strokeStyle = aero.stallFactor > 0.2 ? "rgba(201, 66, 44, 0.16)" : "rgba(37, 99, 168, 0.17)";
-            ctx.stroke();
-          }
-
-          // Update & draw flowing tracer particles
-          for (const p of particles) {
-            const { vx, vy } = flowVelocity(p.x, p.y, cx, cy, chord, currentAoA, aero, simTime);
-            const speed = Math.hypot(vx, vy);
-            if (running) {
-              p.x += vx * 1.45;
-              p.y += vy * 1.45;
-              p.age += 1;
-            }
-            if (p.x > width + 12 || p.y < -20 || p.y > height + 20 || p.age > 240) {
-              p.x = -Math.random() * 30;
-              p.y = Math.random() * height;
-              p.age = 0;
-            }
-            const fastRatio = Math.min(1, Math.max(0, (speed - 2.3) / 1.4));
-            ctx.strokeStyle =
-              fastRatio > 0.45
-                ? c.lift
-                : aero.stallFactor > 0.25 && p.x > cx + chord * 0.2 && Math.abs(p.y - cy) < chord * 0.45
-                ? c.lift
-                : c.drag;
-            ctx.globalAlpha = 0.55;
-            ctx.lineWidth = 1.8;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x - vx * 3.4, p.y - vy * 3.4);
-            ctx.stroke();
-          }
-          ctx.globalAlpha = 1;
-
-          // Draw pitched cambered aerofoil
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate((currentAoA * Math.PI) / 180);
-
-          // Chord reference dashed line
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = c.muted;
-          ctx.globalAlpha = 0.45;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(-chord * 0.42, 0);
-          ctx.lineTo(chord * 0.85, 0);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.globalAlpha = 1;
-
-          // Aerofoil fill & stroke
-          ctx.beginPath();
-          foilPts.forEach((pt, idx) => {
-            const px = pt.x * chord;
-            const py = pt.y * chord;
-            if (idx === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.closePath();
-          ctx.fillStyle = c.ink;
-          ctx.fill();
-          ctx.strokeStyle = c.bg;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.restore();
-
-          // Force vectors at quarter-chord
-          const liftLen = Math.max(-70, Math.min(108, aero.cl * 64));
-          const dragLen = Math.max(14, Math.min(105, aero.cd * 220));
-          drawArrow(cx, cy, cx, cy - liftLen, c.lift, "L");
-          drawArrow(cx, cy, cx + dragLen, cy, c.drag, "D");
-
-          // Quarter-chord pivot dot
-          ctx.beginPath();
-          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-          ctx.fillStyle = c.bg;
-          ctx.fill();
-          ctx.strokeStyle = c.ink;
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-
-          if (running) {
-            simTime += 0.025;
-            if (!pointerActive && Math.abs(targetAoA - parseFloat(slider.value)) < 0.01) {
-              // Keep steady at slider value
-            }
-          }
-          requestAnimationFrame(render);
-        };
-
-        // Interactions: pointer over canvas pitches aerofoil smoothly
-        const setAoAFromPointer = (clientY) => {
-          const rect = wrap.getBoundingClientRect();
-          const norm = 1 - (clientY - rect.top) / rect.height; // higher cursor = higher AoA
-          const deg = Math.max(-6, Math.min(22, -6 + norm * 28));
-          targetAoA = Math.round(deg * 2) / 2;
-          slider.value = String(targetAoA);
-        };
-
-        wrap.addEventListener("pointermove", (e) => {
-          if (e.pointerType === "mouse" || e.buttons > 0) {
-            pointerActive = true;
-            setAoAFromPointer(e.clientY);
-          }
-        });
-        wrap.addEventListener("pointerdown", (e) => {
-          pointerActive = true;
-          setAoAFromPointer(e.clientY);
-        });
-        wrap.addEventListener("pointerleave", () => {
-          pointerActive = false;
-        });
-
-        slider.addEventListener("input", () => {
-          targetAoA = parseFloat(slider.value);
-        });
-
-        playBtn.addEventListener("click", () => {
-          running = !running;
-          playBtn.textContent = running ? "Pause" : "Play";
-        });
-
-        requestAnimationFrame(render);
-      })();
-    </script>
   </body>
 </html>

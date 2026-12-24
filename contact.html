@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Contact Tom Rottier — email, Google Scholar, ResearchGate, ORCID, and GitHub."
+    />
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <script src="nav.js"></script>
+
+    <main>
+      <header class="article-header">
+        <span class="eyebrow">Get in Touch</span>
+        <h1>Contact</h1>
+        <p class="lead" style="max-width: 62ch; margin-bottom: 0;">
+          Open to postdoc positions, fellowship opportunities, research collaborations, and media enquiries.
+        </p>
+      </header>
+
+      <section class="contact-grid">
+        <div class="contact-card">
+          <div class="status-pill" style="margin-bottom: 1rem;">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for postdoc &amp; fellowship opportunities
+          </div>
+
+          <h2>Direct Email</h2>
+          <p>
+            The quickest way to reach me regarding research, postdoctoral roles, fellowship proposals, or open-source wing modelling tools is by email.
+          </p>
+
+          <div class="contact-email-box">
+            <a class="contact-email-addr" href="mailto:tomrottier@outlook.com">tomrottier@outlook.com</a>
+            <div class="btn-group" style="gap: 0.45rem;">
+              <button class="btn btn-sm" id="copy-email-btn" type="button">Copy</button>
+              <a class="btn btn-primary btn-sm" href="mailto:tomrottier@outlook.com">Email ↗</a>
+            </div>
+          </div>
+
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">
+            Need full academic details and references? View my <a href="cv.html">web CV</a> or download the <a href="files/Tom-Rottier-CV.pdf" target="_blank" rel="noopener">PDF version ↗</a>.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <h2>Academic &amp; Code Profiles</h2>
+          <p style="margin-bottom: 1rem;">
+            Find my publications, preprints, open-source Julia packages, and academic profiles below.
+          </p>
+
+          <div class="profile-list">
+            <a class="profile-row" href="https://www.researchgate.net/profile/Tom-Rottier-2" target="_blank" rel="noopener">
+              <div>
+                <strong>ResearchGate</strong>
+                <span>researchgate.net/profile/Tom-Rottier-2</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="profile-row" href="https://scholar.google.com/citations?user=XqSKilgAAAAJ&hl=en" target="_blank" rel="noopener">
+              <div>
+                <strong>Google Scholar</strong>
+                <span>Publications &amp; citations</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="profile-row" href="https://orcid.org/0000-0002-2679-0966" target="_blank" rel="noopener">
+              <div>
+                <strong>ORCID</strong>
+                <span>0000-0002-2679-0966</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="profile-row" href="https://github.com/TomRottier" target="_blank" rel="noopener">
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/TomRottier</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <!-- Add LinkedIn once Tom's profile URL is confirmed:
+            <a class="profile-row" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/YOUR-HANDLE</span>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("copy-email-btn").addEventListener("click", async () => {
+        const email = "tomrottier@outlook.com";
+        try {
+          await navigator.clipboard.writeText(email);
+          window.showToast("Copied tomrottier@outlook.com");
+        } catch (_) {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    </script>
+  </body>
+</html>

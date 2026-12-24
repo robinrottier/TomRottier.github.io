@@ -524,17 +524,16 @@ p {
   border-color: rgba(15, 118, 110, 0.25);
 }
 
-/* ---------- Home Hero & Interactive Wind Tunnel ---------- */
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-  gap: clamp(1.75rem, 4vw, 3.25rem);
-  align-items: center;
-  margin-bottom: clamp(3rem, 6vw, 4.75rem);
+/* ---------- Home Hero ---------- */
+.hero-simple {
+  max-width: 780px;
+  padding: clamp(0.75rem, 2vw, 1.75rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
 }
 
 .hero-title {
-  font-size: clamp(2.45rem, 5vw, 3.75rem);
+  font-size: clamp(2.45rem, 5.2vw, 3.85rem);
   line-height: 1.08;
   margin-bottom: 1.15rem;
 }
@@ -546,16 +545,357 @@ p {
 }
 
 .hero-desc {
-  font-size: 1.1rem;
-  max-width: 52ch;
-  margin-bottom: 1.1rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  line-height: 1.65;
+  max-width: 60ch;
+  margin-bottom: 1rem;
+  color: var(--ink);
 }
 
 .hero-note {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.75rem;
+  max-width: 60ch;
+}
+
+.profile-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease);
+}
+
+.profile-chip:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+/* ---------- Contact Page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-email-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.contact-email-addr {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, transform 0.2s var(--ease), background-color 0.18s ease;
+}
+
+.profile-row:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  transform: translateX(3px);
+  color: inherit;
+}
+
+.profile-row strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.profile-row span {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--ink-muted);
-  margin-bottom: 1.65rem;
-  max-width: 50ch;
+}
+
+/* ---------- CV Page & Print-Ready 2-Page Layout ---------- */
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cv-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.75rem;
+}
+
+.cv-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 0.3rem;
+}
+
+.cv-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.cv-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.cv-contact-bar a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.cv-contact-bar a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.cv-section {
+  margin-bottom: 1.7rem;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 1rem;
+}
+
+.cv-entry {
+  margin-bottom: 1.05rem;
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.cv-role {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.cv-org {
+  font-style: italic;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.cv-when {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cv-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0.12rem 0 0.35rem;
+}
+
+.cv-bullets {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+  line-height: 1.56;
+}
+
+.cv-bullets li {
+  margin-bottom: 0.28rem;
+}
+
+.cv-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.cv-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #141923 !important;
+    font-size: 9.4pt;
+    line-height: 1.42;
+  }
+
+  .site-header,
+  .site-footer,
+  .reading-progress,
+  .mobile-drawer,
+  .cv-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cv-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .cv-head {
+    padding-bottom: 8pt;
+    margin-bottom: 11pt;
+    border-bottom-color: #141923 !important;
+  }
+
+  .cv-name {
+    font-size: 20pt;
+  }
+
+  .cv-contact-bar {
+    font-size: 7.4pt;
+    gap: 2pt 6pt;
+    white-space: nowrap;
+  }
+
+  .cv-section {
+    margin-bottom: 11pt;
+    break-inside: avoid;
+  }
+
+  .cv-section-title {
+    font-size: 7.8pt;
+    padding-bottom: 2.5pt;
+    margin-bottom: 6pt;
+    color: #9e2f1e !important;
+    border-bottom-color: #d4cfc4 !important;
+  }
+
+  .cv-entry {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .cv-role {
+    font-size: 9.4pt;
+  }
+
+  .cv-bullets {
+    font-size: 8.8pt;
+    line-height: 1.38;
+    margin-top: 2pt;
+  }
+
+  .cv-bullets li {
+    margin-bottom: 1.8pt;
+  }
+
+  a {
+    color: #1d4f8a !important;
+    text-decoration: none !important;
+  }
 }
 
 /* Interactive Instrument Panel (Wind Tunnel, Simulators, Studios) */
@@ -1687,9 +2027,6 @@ model-viewer {
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
   .card-grid,
   .bento-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1708,20 +2045,13 @@ model-viewer {
   .bento-strip,
   .media-grid,
   .compare-grid,
+  .contact-grid,
+  .cv-two-col,
   .project-showcase {
     grid-template-columns: 1fr;
   }
   .project-thumb {
     border-right: none;
     border-bottom: 1px solid var(--border);
-  }
-  .telemetry-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .telemetry-cell:nth-child(2n) {
-    border-right: none;
-  }
-  .telemetry-cell:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
   }
 }
