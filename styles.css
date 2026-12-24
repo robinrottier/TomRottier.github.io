@@ -746,7 +746,7 @@ p {
 }
 
 .cv-entry {
-  margin-bottom: 1.05rem;
+  margin-bottom: 1.25rem;
 }
 
 .cv-entry:last-child {
@@ -758,7 +758,7 @@ p {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.25rem;
 }
 
 .cv-role {
@@ -787,15 +787,19 @@ p {
 }
 
 .cv-bullets {
-  margin: 0.35rem 0 0;
+  margin: 0.45rem 0 0;
   padding-left: 1.15rem;
   color: var(--ink-secondary);
-  font-size: 0.93rem;
-  line-height: 1.56;
+  font-size: 0.94rem;
+  line-height: 1.64;
+}
+
+.cv-entry .cv-bullets {
+  padding-right: 9.5rem;
 }
 
 .cv-bullets li {
-  margin-bottom: 0.28rem;
+  margin-bottom: 0.42rem;
 }
 
 .cv-bullets li:last-child {
@@ -808,18 +812,22 @@ p {
   gap: 1.25rem 2rem;
 }
 
+.cv-two-col .cv-entry .cv-bullets {
+  padding-right: 0;
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 13mm 15mm;
+    margin: 14mm 16mm;
   }
 
   body {
     background: #ffffff !important;
     background-image: none !important;
     color: #141923 !important;
-    font-size: 9.4pt;
-    line-height: 1.42;
+    font-size: 9.6pt;
+    line-height: 1.48;
   }
 
   .site-header,
@@ -845,13 +853,13 @@ p {
   }
 
   .cv-head {
-    padding-bottom: 8pt;
-    margin-bottom: 11pt;
+    padding-bottom: 10pt;
+    margin-bottom: 15pt;
     border-bottom-color: #141923 !important;
   }
 
   .cv-name {
-    font-size: 20pt;
+    font-size: 21pt;
   }
 
   .cv-contact-bar {
@@ -861,35 +869,56 @@ p {
   }
 
   .cv-section {
-    margin-bottom: 11pt;
+    margin-bottom: 15pt;
     break-inside: avoid;
   }
 
   .cv-section-title {
-    font-size: 7.8pt;
-    padding-bottom: 2.5pt;
-    margin-bottom: 6pt;
+    font-size: 8pt;
+    padding-bottom: 3.5pt;
+    margin-bottom: 8pt;
     color: #9e2f1e !important;
     border-bottom-color: #d4cfc4 !important;
   }
 
   .cv-entry {
-    margin-bottom: 6pt;
+    margin-bottom: 8.5pt;
     break-inside: avoid;
   }
 
   .cv-role {
-    font-size: 9.4pt;
+    font-size: 9.6pt;
   }
 
   .cv-bullets {
-    font-size: 8.8pt;
-    line-height: 1.38;
-    margin-top: 2pt;
+    font-size: 9pt;
+    line-height: 1.48;
+    margin-top: 3.5pt;
+    padding-right: 40pt;
+  }
+
+  .cv-entry .cv-bullets {
+    padding-right: 112pt;
+  }
+
+  .cv-two-col {
+    display: block;
+  }
+
+  .cv-two-col > div {
+    margin-bottom: 15pt;
+  }
+
+  .cv-two-col > div:last-child {
+    margin-bottom: 0;
+  }
+
+  .cv-two-col .cv-entry .cv-bullets {
+    padding-right: 60pt;
   }
 
   .cv-bullets li {
-    margin-bottom: 1.8pt;
+    margin-bottom: 3.2pt;
   }
 
   a {
@@ -2053,5 +2082,8 @@ model-viewer {
   .project-thumb {
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+  .cv-entry .cv-bullets {
+    padding-right: 0;
   }
 }
