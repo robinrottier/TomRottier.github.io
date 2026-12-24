@@ -1,45 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Research projects by Tom Rottier on avian landing flight dynamics, 3D wing modelling and aerodynamics, and sprinting biomechanics."
+    />
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Tom Rottier</title>
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="styles.css">
-</head>
+  <body>
+    <script src="nav.js"></script>
 
-<body>
+    <main>
+      <header class="article-header">
+        <span class="eyebrow">Research Portfolio</span>
+        <h1>Research</h1>
+        <p class="lead" style="max-width: 64ch; margin-bottom: 0;">
+          Here are some of the projects I've worked on — spanning flight dynamics, aerodynamic wing modelling, and terrestrial locomotion.
+        </p>
+      </header>
 
-  <script src="nav.js"></script>
+      <div class="filter-bar" role="region" aria-label="Filter research projects">
+        <div class="pill-group" id="topic-filters">
+          <button class="pill-btn active" type="button" data-filter="all">All Projects (3)</button>
+          <button class="pill-btn" type="button" data-filter="flight">Avian Flight</button>
+          <button class="pill-btn" type="button" data-filter="aerodynamics">Aerodynamics &amp; 3D</button>
+          <button class="pill-btn" type="button" data-filter="terrestrial">Terrestrial Locomotion</button>
+        </div>
+        <span class="mono" style="font-size: 0.78rem; color: var(--ink-muted);" id="project-count">
+          Showing 3 projects
+        </span>
+      </div>
 
-  <main>
-    <h1>research</h1>
-    <p> Here are some of the projects I've worked on.</p>
-    <section>
-      <article>
-        <h2>flight dynamics of avian landings</h2>
-          <a href="research/flight-dynamics/index.html">
-              <img src="research/flight-dynamics/fbd.svg" alt="" width="250">
+      <section class="project-showcase-list" id="project-list">
+        <article class="project-showcase reveal" data-topics="flight aerodynamics">
+          <a class="project-thumb" href="research/flight-dynamics/index.html" aria-label="Open Flight dynamics of avian landings">
+            <img src="research/flight-dynamics/fbd.svg" alt="Free-body diagram of forces acting on a gliding bird during landing" />
           </a>
-      </article>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-lift">Avian Flight</span>
+              <span class="tag">Proc. R. Soc. A (2026)</span>
+              <span class="tag tag-bio">Interactive Physics Sim</span>
+            </div>
+            <h2>
+              <a href="research/flight-dynamics/index.html">Flight dynamics of avian landings</a>
+            </h2>
+            <p>
+              How slow can unpowered gliding birds land? Investigating the mechanics of zero-speed vertical flare trajectories, the trade-offs between initial speed and landing distance, and how landing constraints may shape leg mass and evolution.
+            </p>
+            <div class="btn-group" style="margin-top: 0.35rem;">
+              <a class="btn btn-primary btn-sm" href="research/flight-dynamics/index.html">
+                Read &amp; Run Simulator →
+              </a>
+              <a class="btn btn-sm" href="https://doi.org/10.1098/rspa.2026.0103" target="_blank" rel="noopener">
+                Paper DOI ↗
+              </a>
+            </div>
+          </div>
+        </article>
 
-      <article>
-        <h2>wing modelling and aerodynamics</h2>
-          <a href="research/wing-modelling/index.html">
-              <img src="research/wing-modelling/poster.webp" alt="" width="250">
+        <article class="project-showcase reveal" data-topics="flight aerodynamics">
+          <a class="project-thumb" href="research/wing-modelling/index.html" aria-label="Open Wing modelling and aerodynamics">
+            <img src="research/wing-modelling/poster.webp" alt="3D model of a recreated bird wing" />
           </a>
-      </article>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-flow">Aerodynamics &amp; 3D</span>
+              <span class="tag">WingModels.jl</span>
+              <span class="tag tag-bio">3D Viewer + Geometry Builder</span>
+            </div>
+            <h2>
+              <a href="research/wing-modelling/index.html">Wing modelling and aerodynamics</a>
+            </h2>
+            <p>
+              Decomposing arbitrary wing geometries into spanwise aerofoil distributions and planforms in Julia. Includes an interactive 3D snow goose wing model, 3D-printed parameterisations from the BioWings workshop, and wind-tunnel drag polars.
+            </p>
+            <div class="btn-group" style="margin-top: 0.35rem;">
+              <a class="btn btn-primary btn-sm" href="research/wing-modelling/index.html">
+                Inspect 3D Wing &amp; Data →
+              </a>
+              <a class="btn btn-sm" href="https://github.com/tomrottier/WingModels.jl" target="_blank" rel="noopener">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
 
-      <article>
-        <h2>sprinting biomechanics</h2>
-        <a href="research/sprinting/index.html">
-          <img src="images/model.png" alt="Sprinting model" width="250">
-        </a>
-      </article>
-    </section>
-  </main>
+        <article class="project-showcase reveal" data-topics="terrestrial">
+          <a class="project-thumb" href="research/sprinting/index.html" aria-label="Open Sprinting biomechanics">
+            <img src="images/model.png" alt="Seven-segment computational sprinting biomechanics model" />
+          </a>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-bio">Terrestrial Locomotion</span>
+              <span class="tag">J. Biomechanics (2021)</span>
+              <span class="tag tag-flow">Frame-by-Frame Player</span>
+            </div>
+            <h2>
+              <a href="research/sprinting/index.html">Sprinting biomechanics</a>
+            </h2>
+            <p>
+              How does swing-leg technique influence maximum running speed? Forward-dynamics simulations of a seven-segment musculoskeletal model show how an elite sprinter's swing-leg kinematics improve stance-leg contractile conditions and unlock a 10% speed increase.
+            </p>
+            <div class="btn-group" style="margin-top: 0.35rem;">
+              <a class="btn btn-primary btn-sm" href="research/sprinting/index.html">
+                Explore Simulation →
+              </a>
+              <a class="btn btn-sm" href="https://doi.org/10.1016/j.jbiomech.2021.110640" target="_blank" rel="noopener">
+                Paper DOI ↗
+              </a>
+              <a class="btn btn-sm" href="https://github.com/tomrottier/sprintingmodel" target="_blank" rel="noopener">
+                Code ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
 
-</body>
+    <script>
+      (() => {
+        const filterWrap = document.getElementById("topic-filters");
+        const buttons = filterWrap.querySelectorAll(".pill-btn");
+        const cards = document.querySelectorAll(".project-showcase");
+        const countEl = document.getElementById("project-count");
 
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.dataset.filter;
+            let visible = 0;
+
+            cards.forEach((card) => {
+              const topics = (card.dataset.topics || "").split(" ");
+              const match = filter === "all" || topics.includes(filter);
+              card.classList.toggle("hidden", !match);
+              if (match) visible += 1;
+            });
+
+            countEl.textContent = `Showing ${visible} project${visible === 1 ? "" : "s"}`;
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>

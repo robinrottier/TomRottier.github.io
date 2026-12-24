@@ -1,40 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Publications | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Peer-reviewed publications by Tom Rottier on avian flight dynamics, wing aerodynamics, and sprinting biomechanics."
+    />
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Publications | Tom Rottier</title>
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="styles.css">
-</head>
+  <body>
+    <script src="nav.js"></script>
 
-<body>
+    <main class="prose-page">
+      <header class="article-header">
+        <span class="eyebrow">Academic Output</span>
+        <h1>Publications</h1>
+        <p class="lead" style="max-width: 62ch; margin-bottom: 0;">
+          Automatically synced from my <a href="https://tomrottier.com/cv/cv.pdf" target="_blank" rel="noopener">Curriculum Vitae ↗</a>.
+        </p>
+      </header>
 
-  <script src="nav.js"></script>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="pub-search"
+            class="search-input"
+            placeholder="Filter by keyword, author, year…"
+            aria-label="Filter publications"
+          />
+        </div>
 
-  <main>
-    <h1>publications</h1>
-    <section id="publications">
-    </section>
-  </main>
+        <span class="mono" id="pub-status" style="font-size: 0.78rem; color: var(--ink-muted);">
+          Loading publications…
+        </span>
+      </div>
 
-  <script>
-    fetch("https://tomrottier.com/cv/publications.html")
-      .then(response => {
-        if (!response.ok) throw new Error(response.statusText);
-        return response.text();
-      })
-      .then(html => {
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        document.getElementById("publications").innerHTML = doc.body.innerHTML;
-      })
-      .catch(() => {
-        document.getElementById("publications").innerHTML =
-          '<p>Could not load publications. <a href="https://tomrottier.com/cv/publications.html">View directly</a>.</p>';
-      });
-  </script>
+      <section class="pub-container" id="publications" aria-live="polite">
+        <div class="skeleton-list" aria-hidden="true">
+          <div class="skeleton-box"></div>
+          <div class="skeleton-box"></div>
+          <div class="skeleton-box"></div>
+        </div>
+      </section>
+    </main>
 
-</body>
+    <script>
+      (() => {
+        const container = document.getElementById("publications");
+        const searchInput = document.getElementById("pub-search");
+        const statusEl = document.getElementById("pub-status");
+        let entryNodes = [];
 
+        const applyFilter = () => {
+          if (!entryNodes.length) return;
+          const q = searchInput.value.trim().toLowerCase();
+          let visible = 0;
+
+          entryNodes.forEach((node) => {
+            const match = !q || node.textContent.toLowerCase().includes(q);
+            node.classList.toggle("pub-hidden", !match);
+            if (match) visible += 1;
+          });
+
+          statusEl.textContent = q
+            ? `Showing ${visible} of ${entryNodes.length} entries`
+            : `${entryNodes.length} publication${entryNodes.length === 1 ? "" : "s"}`;
+        };
+
+        const loadPublications = () => {
+          statusEl.textContent = "Loading publications…";
+          container.innerHTML = `
+            <div class="skeleton-list" aria-hidden="true">
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+            </div>
+          `;
+
+          fetch("https://tomrottier.com/cv/publications.html")
+            .then((response) => {
+              if (!response.ok) throw new Error(response.statusText);
+              return response.text();
+            })
+            .then((html) => {
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              container.innerHTML = doc.body.innerHTML;
+
+              // Ensure external links open cleanly in new tabs
+              container.querySelectorAll("a[href]").forEach((a) => {
+                if (a.href.startsWith("http")) {
+                  a.target = "_blank";
+                  a.rel = "noopener";
+                }
+              });
+
+              const listItems = Array.from(container.querySelectorAll("li"));
+              entryNodes = listItems.length
+                ? listItems
+                : Array.from(container.querySelectorAll("p"));
+
+              if (entryNodes.length) {
+                applyFilter();
+              } else {
+                statusEl.textContent = "Loaded";
+              }
+            })
+            .catch(() => {
+              statusEl.textContent = "Offline / unavailable";
+              container.innerHTML = `
+                <div class="empty-state">
+                  <p style="margin-bottom: 1rem;">
+                    Could not load live publications right now.
+                  </p>
+                  <div class="btn-group" style="justify-content: center;">
+                    <button class="btn btn-sm" id="retry-pubs" type="button">Try again</button>
+                    <a class="btn btn-primary btn-sm" href="https://tomrottier.com/cv/publications.html" target="_blank" rel="noopener">
+                      View publications directly ↗
+                    </a>
+                  </div>
+                </div>
+              `;
+              const retryBtn = document.getElementById("retry-pubs");
+              if (retryBtn) retryBtn.addEventListener("click", loadPublications);
+            });
+        };
+
+        searchInput.addEventListener("input", applyFilter);
+        loadPublications();
+      })();
+    </script>
+  </body>
 </html>

@@ -1,35 +1,237 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sprinting biomechanics | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Seven-segment musculoskeletal sprinting simulation comparing elite sprinter and non-sprinter swing-leg techniques by Tom Rottier."
+    />
+    <link rel="icon" href="../../images/favicon.ico" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprinting Model | Tom Rottier</title>
-  <link rel="icon" href="../../images/favicon.ico">
-  <link rel="stylesheet" href="../../styles.css">
-</head>
+  <body>
+    <script src="../../nav.js"></script>
 
-<body>
+    <main class="prose-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../../research.html">Research</a>
+        <span>/</span>
+        <span>Sprinting biomechanics</span>
+      </nav>
 
-  <script src="../../nav.js"></script>
+      <header class="article-header">
+        <span class="eyebrow">Terrestrial Locomotion</span>
+        <h1>Sprinting biomechanics</h1>
+        <div class="article-meta">
+          <span class="tag tag-bio">7-Segment Simulation</span>
+          <a class="tag" href="https://doi.org/10.1016/j.jbiomech.2021.110640" target="_blank" rel="noopener" style="text-decoration: none;">
+            Journal of Biomechanics (2021) ↗
+          </a>
+          <a class="tag tag-flow" href="https://github.com/tomrottier/sprintingmodel" target="_blank" rel="noopener" style="text-decoration: none;">
+            GitHub Code ↗
+          </a>
+        </div>
+      </header>
 
-  <main>
-    <h1>sprinting biomechanics</h1>
-    <p> How does sprinting technique affects maximum running speed? Using computer simulations of a seven segment model, we maximised its running speed while forcing it to adopt two different <a href="https://www.youtube.com/watch?v=3exj1tlEjaQ" target="_blank">swing leg techniques</a>.</p>
+      <article class="article-body">
+        <p class="lead">
+          How does sprinting technique affect maximum running speed? Using computer simulations of a seven-segment model, we maximised its running speed while forcing it to adopt two different <a href="https://www.youtube.com/watch?v=3exj1tlEjaQ" target="_blank" rel="noopener">swing leg techniques</a>.
+        </p>
 
-    <p>On the left shows the model using the swing leg technique of an elite sprinter, on the right shows the model using a swing leg technique from a non-sprinter athlete. Using the swing leg technique of the elite sprinter the model was able to run 10% faster. The elite's swing leg technique produced more favourable contractile conditions for the stance leg allowing it to produce more force in a shorter contact time.</p>
+        <!-- Interactive Slow-Motion Biomechanics Video Studio -->
+        <section class="lab-panel" style="margin: 2rem 0;" aria-label="Interactive side-by-side sprinting simulation player">
+          <div class="lab-header">
+            <span class="lab-title-group">
+              <span class="lab-indicator" style="background: var(--accent-teal);"></span>
+              <span>KINEMATIC COMPARISON · 7-SEGMENT MODEL</span>
+            </span>
+            <button class="btn btn-sm" id="toggle-labels-btn" type="button" aria-pressed="true">
+              Labels: On
+            </button>
+          </div>
 
-    <p> See the 
-        <a href="https://doi.org/10.1016/j.jbiomech.2021.110640" target="_blank"> full paper </a>
-        and
-        <a href="https://github.com/tomrottier/sprintingmodel" target="_blank"> code</a>.
-    </p>
+          <div class="video-stage">
+            <video id="sprint-video" autoplay loop muted playsinline preload="auto">
+              <source src="combined.mp4" type="video/mp4" />
+            </video>
+            <div class="video-split-labels" id="video-labels">
+              <span class="video-badge elite">Left: Elite Sprinter (+10% speed)</span>
+              <span class="video-badge control">Right: Non-Sprinter Athlete</span>
+            </div>
+          </div>
 
-    <video width="100%" autoplay loop>
-        <source src="combined.mp4" type="video/mp4">
-    </video>
-  </main>
+          <div class="lab-controls">
+            <div class="btn-group" style="gap: 0.4rem;">
+              <button class="btn btn-primary btn-sm" id="vid-play" type="button">Pause</button>
+              <button class="btn btn-sm" id="vid-step-back" type="button" title="Step back 1 frame">−1f</button>
+              <button class="btn btn-sm" id="vid-step-fwd" type="button" title="Step forward 1 frame">+1f</button>
+            </div>
 
-</body>
+            <div class="speed-pills" role="group" aria-label="Playback speed">
+              <button class="speed-pill" type="button" data-rate="0.15">0.15×</button>
+              <button class="speed-pill" type="button" data-rate="0.25">0.25×</button>
+              <button class="speed-pill" type="button" data-rate="0.5">0.5×</button>
+              <button class="speed-pill active" type="button" data-rate="1">1×</button>
+            </div>
 
+            <div class="control-field" style="flex: 1 0 100%;">
+              <label class="control-label" for="vid-scrubber">
+                <span>Stride timeline scrubber</span>
+                <strong id="vid-time">0.00 s / 0.00 s</strong>
+              </label>
+              <input type="range" id="vid-scrubber" min="0" max="1000" step="1" value="0" />
+            </div>
+          </div>
+        </section>
+
+        <div class="compare-grid reveal">
+          <div class="compare-card highlight">
+            <div class="compare-stat">+10%</div>
+            <h3>Elite Swing-Leg Technique</h3>
+            <p style="margin-bottom: 0;">
+              Produces more favourable contractile conditions for the stance leg, allowing it to generate greater force within a shorter ground contact time.
+            </p>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-stat" style="color: var(--ink-muted);">Baseline</div>
+            <h3>Non-Sprinter Athlete Technique</h3>
+            <p style="margin-bottom: 0;">
+              Constrained to the swing-leg kinematics of a non-sprinter athlete under identical muscle strength and segment inertia parameters.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          On the left shows the model using the swing leg technique of an elite sprinter; on the right shows the model using a swing leg technique from a non-sprinter athlete. Using the swing leg technique of the elite sprinter the model was able to run 10% faster. The elite's swing leg technique produced more favourable contractile conditions for the stance leg allowing it to produce more force in a shorter contact time.
+        </p>
+
+        <figure class="figure-card reveal">
+          <div class="figure-stage">
+            <img
+              src="../../images/model.png"
+              alt="Diagram of the seven-segment computational sprinting model with ground contact springs"
+              width="440"
+              data-zoomable
+              data-caption="Seven-segment forward-dynamics sprinting model featuring rigid body segments, joint actuators, and compliant foot-ground contact elements."
+            />
+            <span class="figure-zoom-badge">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Fig. 1</strong> Seven-segment planar musculoskeletal model used to optimise maximum running velocity under prescribed swing-leg kinematics.
+          </figcaption>
+        </figure>
+
+        <div class="btn-group" style="margin-top: 2rem;">
+          <a class="btn btn-primary" href="https://doi.org/10.1016/j.jbiomech.2021.110640" target="_blank" rel="noopener">
+            Read full paper (Journal of Biomechanics) ↗
+          </a>
+          <a class="btn" href="https://github.com/tomrottier/sprintingmodel" target="_blank" rel="noopener">
+            View simulation code on GitHub ↗
+          </a>
+          <a class="btn" href="https://www.youtube.com/watch?v=3exj1tlEjaQ" target="_blank" rel="noopener">
+            Swing leg technique video ↗
+          </a>
+        </div>
+      </article>
+
+      <nav class="project-pager" aria-label="Project navigation">
+        <a class="pager-link" href="../wing-modelling/index.html">
+          <span class="pager-dir">← Previous project</span>
+          <span class="pager-name">Wing modelling &amp; aerodynamics</span>
+        </a>
+        <a class="pager-link" href="../../research.html" style="text-align: right;">
+          <span class="pager-dir">Back to overview →</span>
+          <span class="pager-name">All Research Projects</span>
+        </a>
+      </nav>
+    </main>
+
+    <script>
+      (() => {
+        const video = document.getElementById("sprint-video");
+        const playBtn = document.getElementById("vid-play");
+        const stepBack = document.getElementById("vid-step-back");
+        const stepFwd = document.getElementById("vid-step-fwd");
+        const scrubber = document.getElementById("vid-scrubber");
+        const timeEl = document.getElementById("vid-time");
+        const speedBtns = document.querySelectorAll(".speed-pill");
+        const labelsBtn = document.getElementById("toggle-labels-btn");
+        const labelsWrap = document.getElementById("video-labels");
+
+        const FRAME_DT = 1 / 30;
+        let isScrubbing = false;
+
+        const syncPlayState = () => {
+          playBtn.textContent = video.paused ? "Play" : "Pause";
+        };
+
+        const syncTimeline = () => {
+          const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+          const cur = video.currentTime || 0;
+          timeEl.textContent = `${cur.toFixed(2)} s / ${dur.toFixed(2)} s`;
+          if (!isScrubbing && dur > 0) {
+            scrubber.value = String(Math.round((cur / dur) * 1000));
+          }
+        };
+
+        playBtn.addEventListener("click", () => {
+          if (video.paused) video.play().catch(() => {});
+          else video.pause();
+          syncPlayState();
+        });
+
+        video.addEventListener("play", syncPlayState);
+        video.addEventListener("pause", syncPlayState);
+        video.addEventListener("timeupdate", syncTimeline);
+        video.addEventListener("loadedmetadata", syncTimeline);
+
+        stepBack.addEventListener("click", () => {
+          video.pause();
+          const dur = video.duration || 1;
+          video.currentTime = (video.currentTime - FRAME_DT + dur) % dur;
+          syncPlayState();
+          syncTimeline();
+        });
+
+        stepFwd.addEventListener("click", () => {
+          video.pause();
+          const dur = video.duration || 1;
+          video.currentTime = (video.currentTime + FRAME_DT) % dur;
+          syncPlayState();
+          syncTimeline();
+        });
+
+        scrubber.addEventListener("pointerdown", () => { isScrubbing = true; });
+        scrubber.addEventListener("pointerup", () => { isScrubbing = false; });
+        scrubber.addEventListener("input", () => {
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            video.currentTime = (parseFloat(scrubber.value) / 1000) * video.duration;
+            syncTimeline();
+          }
+        });
+
+        speedBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            speedBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            video.playbackRate = parseFloat(btn.dataset.rate);
+          });
+        });
+
+        let labelsVisible = true;
+        labelsBtn.addEventListener("click", () => {
+          labelsVisible = !labelsVisible;
+          labelsWrap.classList.toggle("hidden", !labelsVisible);
+          labelsBtn.setAttribute("aria-pressed", String(labelsVisible));
+          labelsBtn.textContent = `Labels: ${labelsVisible ? "On" : "Off"}`;
+        });
+      })();
+    </script>
+  </body>
 </html>

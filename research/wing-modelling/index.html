@@ -3,61 +3,586 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wing modelling and aerodynamics| Tom Rottier</title>
+    <title>Wing modelling and aerodynamics | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Parametric bird wing modelling in Julia (WingModels.jl), interactive 3D snow goose wing viewer, and wind-tunnel drag polars."
+    />
     <link rel="icon" href="../../images/favicon.ico" />
     <link rel="stylesheet" href="../../styles.css" />
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
-    <style>
-      model-viewer {
-        width: 100%;
-        height: 500px;
-      }
-    </style>
   </head>
 
   <body>
     <script src="../../nav.js"></script>
-    <main>
-      <h1>wing modelling and aerodynamics</h1>
-      <p>
-        An arbitrary wing geometry can be decomposed into an aerofoil distribution (the cross-sectional shape distribution along a spanwise axis) and the planform (the "top-down" view of the wing).
-        The planform scales and translates each aerofoil cross-section, creating the full wing.
-        The planform scales and translates the aerofoil cross-section along the span and together form the full surface of the wing.
-        Any arbitrary wing geometry can therefore be created by specifying these two components.
-      </p>
-      <p>
-        <a href="https://github.com/tomrottier/WingModels.jl">WingModels.jl</a> is a Julia package that allows the creation of wings this way.
-        Custom aerofoils and planforms can easily be incorporated and custom wings created.
-        <a href="https://github.com/tomrottier/WingModelsBuilder.jl"> WingModelsBuilder.jl</a> is a GUI built on top that enables easy creation and visualisation of wings this way.
-        Using these tools and data from <a href="https://arc.aiaa.org/doi/10.2514/1.16224"> scans of different bird's wings</a>, a 3D model of a bird wing can be made and 3D printed.
-      </p>
-      <p>
-        <button id="download-btn" type="button">download model</button>
-      </p>
-      <model-viewer src="wing.glb" ar camera-controls shadow-intensity="1"></model-viewer>
-      <p>
-        The picture below shows a collection of wings made during the BioWings workshop hosted at the University of Manchester in June 2026.
-        On the left is a snow goose's wing recreated from scans taken of it.
-        To its right are various different parameterisations of the planform varying in complexity.
-        Combining these different planforms with the same aerofoil distribution allows investigation of the effect of the different planform geometries on the aerodynamics.
-        <img src="./wings.jpg" alt="collection of different wings" />
-      </p>
-      <p>
-        The 3D models for these wings were 3D printed and tested at the University of Manchester's wind tunnel.
-        Below shows the drag polar for these wings.
-        <img src="./polar.png" alt="drag polars for the different wings" />
-      </p>
+
+    <main class="prose-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../../research.html">Research</a>
+        <span>/</span>
+        <span>Wing modelling &amp; aerodynamics</span>
+      </nav>
+
+      <header class="article-header">
+        <span class="eyebrow">Computational Geometry &amp; Aerodynamics</span>
+        <h1>Wing modelling and aerodynamics</h1>
+        <div class="article-meta">
+          <span class="tag tag-flow">Interactive 3D GLB</span>
+          <a class="tag" href="https://github.com/tomrottier/WingModels.jl" target="_blank" rel="noopener" style="text-decoration: none;">
+            WingModels.jl ↗
+          </a>
+          <a class="tag" href="https://github.com/tomrottier/WingModelsBuilder.jl" target="_blank" rel="noopener" style="text-decoration: none;">
+            WingModelsBuilder.jl ↗
+          </a>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p class="lead">
+          An arbitrary wing geometry can be decomposed into an <strong>aerofoil distribution</strong> (the cross-sectional shape distribution along a spanwise axis) and the <strong>planform</strong> (the "top-down" view of the wing). The planform scales and translates each aerofoil cross-section along the span, and together they form the full surface of the wing. Any arbitrary wing geometry can therefore be created by specifying these two components.
+        </p>
+
+        <p>
+          <a href="https://github.com/tomrottier/WingModels.jl" target="_blank" rel="noopener">WingModels.jl</a> is a Julia package that allows the creation of wings this way. Custom aerofoils and planforms can easily be incorporated and custom wings created. <a href="https://github.com/tomrottier/WingModelsBuilder.jl" target="_blank" rel="noopener">WingModelsBuilder.jl</a> is a GUI built on top that enables easy creation and visualisation of wings this way. Using these tools and data from <a href="https://arc.aiaa.org/doi/10.2514/1.16224" target="_blank" rel="noopener">scans of different birds' wings</a>, a 3D model of a bird wing can be made and 3D printed.
+        </p>
+
+        <!-- Interactive 3D Wing Viewer Studio -->
+        <section class="lab-panel" style="margin: 2rem 0;" aria-label="Interactive 3D bird wing viewer">
+          <div class="lab-header">
+            <span class="lab-title-group">
+              <span class="lab-indicator" style="background: var(--accent-blue);"></span>
+              <span>3D WING MODEL STUDIO · WING.GLB</span>
+            </span>
+            <button class="btn btn-primary btn-sm" id="download-btn" type="button">
+              Download .GLB ↓
+            </button>
+          </div>
+
+          <div class="model-stage">
+            <model-viewer
+              id="wing-viewer"
+              src="wing.glb"
+              poster="poster.webp"
+              alt="Interactive 3D model of a reconstructed bird wing"
+              ar
+              camera-controls
+              shadow-intensity="1"
+              exposure="1.05"
+              camera-orbit="35deg 68deg auto"
+              interaction-prompt="auto"
+            ></model-viewer>
+            <div class="canvas-hint">Drag to orbit · Scroll to zoom</div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="pill-group" role="group" aria-label="Camera angle presets">
+              <button class="pill-btn active" type="button" data-orbit="35deg 68deg auto">Perspective</button>
+              <button class="pill-btn" type="button" data-orbit="0deg 0deg auto">Planform (Top)</button>
+              <button class="pill-btn" type="button" data-orbit="90deg 90deg auto">Cross-section</button>
+              <button class="pill-btn" type="button" data-orbit="0deg 90deg auto">Leading edge</button>
+            </div>
+
+            <div class="btn-group" style="margin-left: auto;">
+              <button class="btn btn-sm" id="autorotate-btn" type="button" aria-pressed="false">
+                Auto-rotate: Off
+              </button>
+            </div>
+
+            <div class="control-field" style="flex: 1 0 100%; max-width: 280px;">
+              <label class="control-label" for="exposure-slider">
+                <span>Studio lighting exposure</span>
+                <strong id="exposure-val">1.05</strong>
+              </label>
+              <input type="range" id="exposure-slider" min="0.5" max="2.0" step="0.05" value="1.05" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Planform x Aerofoil Decomposer -->
+        <section class="lab-panel reveal" style="margin: 2.25rem 0;" aria-label="Interactive wing geometry decomposition tool">
+          <div class="lab-header">
+            <span class="lab-title-group">
+              <span class="lab-indicator" style="background: var(--accent-teal);"></span>
+              <span>PLANFORM × AEROFOIL DECOMPOSER</span>
+            </span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">Hover or drag across span</span>
+          </div>
+
+          <div class="lab-canvas-wrap" id="decomp-wrap" style="height: 290px;">
+            <canvas id="decomp-canvas" aria-label="Interactive wing planform and local spanwise aerofoil cross-section"></canvas>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Span y/b</span>
+              <span class="telemetry-value good" id="dc-span">0.35</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Local Chord</span>
+              <span class="telemetry-value" id="dc-chord">0.78 c₀</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">LE Offset</span>
+              <span class="telemetry-value drag" id="dc-le">+0.14 c₀</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Camber / Thick</span>
+              <span class="telemetry-value lift" id="dc-foil">6% / 12%</span>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="pill-group" style="flex: 1 0 100%;" id="planform-presets">
+              <button class="pill-btn active" type="button" data-shape="avian">Avian (Snow Goose)</button>
+              <button class="pill-btn" type="button" data-shape="elliptical">Elliptical</button>
+              <button class="pill-btn" type="button" data-shape="tapered">Swept Tapered</button>
+              <button class="pill-btn" type="button" data-shape="rectangular">Rectangular</button>
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="dc-station">
+                <span>Spanwise slice (y/b)</span>
+                <strong id="dc-station-val">35%</strong>
+              </label>
+              <input type="range" id="dc-station" min="0.02" max="0.96" step="0.01" value="0.35" />
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="dc-camber">
+                <span>Root camber</span>
+                <strong id="dc-camber-val">6%</strong>
+              </label>
+              <input type="range" id="dc-camber" min="0" max="12" step="0.5" value="6" />
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="dc-thick">
+                <span>Thickness ratio</span>
+                <strong id="dc-thick-val">12%</strong>
+              </label>
+              <input type="range" id="dc-thick" min="6" max="20" step="0.5" value="12" />
+            </div>
+          </div>
+        </section>
+
+        <p>
+          The picture below shows a collection of wings made during the BioWings workshop hosted at the University of Manchester in June 2026. On the left is a snow goose's wing recreated from scans taken of it. To its right are various different parameterisations of the planform varying in complexity. Combining these different planforms with the same aerofoil distribution allows investigation of the effect of the different planform geometries on the aerodynamics.
+        </p>
+
+        <figure class="figure-card reveal">
+          <div class="figure-stage photo-stage">
+            <img
+              src="./wings.jpg"
+              alt="Collection of 3D-printed bird wing models of varying planform complexity from the BioWings workshop"
+              data-zoomable
+              data-caption="3D-printed wing collection from the BioWings workshop (University of Manchester, June 2026): scanned snow goose wing on the left followed by simplified planform parameterisations sharing the same aerofoil distribution."
+            />
+            <span class="figure-zoom-badge">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Fig. 1</strong> 3D-printed wings from the BioWings workshop (University of Manchester, June 2026), ranging from the scanned snow goose geometry (left) to progressively simplified planform parameterisations (right).
+          </figcaption>
+        </figure>
+
+        <p>
+          The 3D models for these wings were 3D printed and tested at the University of Manchester's wind tunnel. Below shows the drag polar for these wings.
+        </p>
+
+        <figure class="figure-card reveal">
+          <div class="figure-stage">
+            <img
+              src="./polar.png"
+              alt="Wind-tunnel drag polars plotting lift coefficient CL against drag coefficient CD for five wing designs"
+              data-zoomable
+              data-caption="Wind-tunnel drag polar (C_L vs C_D with error bars) comparing the aerodynamic performance of the 3D-printed wing planform parameterisations tested at the University of Manchester."
+            />
+            <span class="figure-zoom-badge">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Fig. 2</strong> Wind-tunnel drag polar (lift coefficient <em>C<sub>L</sub></em> versus drag coefficient <em>C<sub>D</sub></em>) measured across the different wing parameterisations.
+          </figcaption>
+        </figure>
+      </article>
+
+      <nav class="project-pager" aria-label="Project navigation">
+        <a class="pager-link" href="../flight-dynamics/index.html">
+          <span class="pager-dir">← Previous project</span>
+          <span class="pager-name">Flight dynamics of avian landings</span>
+        </a>
+        <a class="pager-link" href="../sprinting/index.html" style="text-align: right;">
+          <span class="pager-dir">Next project →</span>
+          <span class="pager-name">Sprinting biomechanics</span>
+        </a>
+      </nav>
     </main>
 
     <script>
-      document.getElementById("download-btn").addEventListener("click", () => {
-        const link = document.createElement("a");
-        link.href = "wing.glb";
-        link.download = "wing.glb";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      });
+      // 3D Model Viewer Studio controls
+      (() => {
+        const viewer = document.getElementById("wing-viewer");
+        const downloadBtn = document.getElementById("download-btn");
+        const autoBtn = document.getElementById("autorotate-btn");
+        const expSlider = document.getElementById("exposure-slider");
+        const expVal = document.getElementById("exposure-val");
+        const orbitBtns = document.querySelectorAll("[data-orbit]");
+
+        downloadBtn.addEventListener("click", () => {
+          const link = document.createElement("a");
+          link.href = "wing.glb";
+          link.download = "wing.glb";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          if (window.showToast) window.showToast("Downloading wing.glb…");
+        });
+
+        orbitBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            orbitBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            viewer.cameraOrbit = btn.dataset.orbit;
+          });
+        });
+
+        let autoRotate = false;
+        autoBtn.addEventListener("click", () => {
+          autoRotate = !autoRotate;
+          viewer.autoRotate = autoRotate;
+          autoBtn.setAttribute("aria-pressed", String(autoRotate));
+          autoBtn.textContent = `Auto-rotate: ${autoRotate ? "On" : "Off"}`;
+        });
+
+        expSlider.addEventListener("input", () => {
+          const v = parseFloat(expSlider.value);
+          viewer.exposure = v;
+          expVal.textContent = v.toFixed(2);
+        });
+      })();
+
+      // Interactive Planform x Aerofoil Geometry Decomposer
+      (() => {
+        const canvas = document.getElementById("decomp-canvas");
+        const wrap = document.getElementById("decomp-wrap");
+        const ctx = canvas.getContext("2d");
+
+        const stationInput = document.getElementById("dc-station");
+        const camberInput = document.getElementById("dc-camber");
+        const thickInput = document.getElementById("dc-thick");
+        const stationVal = document.getElementById("dc-station-val");
+        const camberVal = document.getElementById("dc-camber-val");
+        const thickVal = document.getElementById("dc-thick-val");
+
+        const spanEl = document.getElementById("dc-span");
+        const chordEl = document.getElementById("dc-chord");
+        const leEl = document.getElementById("dc-le");
+        const foilEl = document.getElementById("dc-foil");
+        const shapeBtns = document.querySelectorAll("#planform-presets .pill-btn");
+
+        let shape = "avian";
+        let width = 720;
+        let height = 290;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const resize = () => {
+          const rect = wrap.getBoundingClientRect();
+          width = Math.max(300, rect.width);
+          height = Math.max(250, rect.height);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          draw();
+        };
+
+        // Planform equations returning leading-edge x (le) and trailing-edge x (te) in normalized root chords
+        const getPlanform = (s, type) => {
+          const u = Math.max(0, Math.min(1, s));
+          if (type === "rectangular") {
+            return { le: 0, te: 0.72 };
+          }
+          if (type === "elliptical") {
+            const c = Math.sqrt(Math.max(0.002, 1 - u * u)) * 0.92;
+            const le = 0.25 * (0.92 - c);
+            return { le, te: le + c };
+          }
+          if (type === "tapered") {
+            const le = 0.62 * u;
+            const c = 0.95 * (1 - 0.68 * u);
+            return { le, te: le + c };
+          }
+          // Avian (Snow Goose-inspired wrist bend + tapered hand wing)
+          const wrist = 0.38;
+          let le;
+          let c;
+          if (u < wrist) {
+            const t = u / wrist;
+            le = -0.05 * Math.sin(t * Math.PI * 0.85) + 0.04 * t;
+            c = 0.96 - 0.14 * Math.pow(t, 1.4);
+          } else {
+            const t = (u - wrist) / (1 - wrist);
+            le = 0.04 + 0.78 * Math.pow(t, 1.12);
+            c = 0.82 * Math.sqrt(Math.max(0.015, 1 - Math.pow(t, 1.85)));
+          }
+          return { le, te: le + c };
+        };
+
+        const getColors = () => {
+          const s = getComputedStyle(document.documentElement);
+          return {
+            bg: s.getPropertyValue("--canvas-bg").trim() || "#fcfbf8",
+            grid: s.getPropertyValue("--canvas-grid").trim() || "rgba(20,25,35,0.06)",
+            border: s.getPropertyValue("--border").trim() || "#dcd6c8",
+            ink: s.getPropertyValue("--ink").trim() || "#141923",
+            muted: s.getPropertyValue("--ink-muted").trim() || "#687387",
+            lift: s.getPropertyValue("--accent").trim() || "#c9422c",
+            drag: s.getPropertyValue("--accent-blue").trim() || "#2563a8",
+            teal: s.getPropertyValue("--accent-teal").trim() || "#0f766e",
+          };
+        };
+
+        const draw = () => {
+          const c = getColors();
+          const station = parseFloat(stationInput.value);
+          const rootCamber = parseFloat(camberInput.value) / 100;
+          const rootThick = parseFloat(thickInput.value) / 100;
+
+          // Bird wings thin slightly toward wingtip
+          const localCamber = rootCamber * (1 - 0.45 * station);
+          const localThick = rootThick * (1 - 0.42 * station);
+
+          const pf = getPlanform(station, shape);
+          const localChord = pf.te - pf.le;
+
+          stationVal.textContent = `${Math.round(station * 100)}%`;
+          camberVal.textContent = `${(rootCamber * 100).toFixed(1)}%`;
+          thickVal.textContent = `${(rootThick * 100).toFixed(1)}%`;
+          spanEl.textContent = station.toFixed(2);
+          chordEl.textContent = `${localChord.toFixed(2)} c₀`;
+          leEl.textContent = `${pf.le >= 0 ? "+" : ""}${pf.le.toFixed(2)} c₀`;
+          foilEl.textContent = `${(localCamber * 100).toFixed(1)}% / ${(localThick * 100).toFixed(1)}%`;
+
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(0, 0, width, height);
+
+          // Grid
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let gx = 28; gx < width; gx += 28) {
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, height);
+          }
+          for (let gy = 28; gy < height; gy += 28) {
+            ctx.moveTo(0, gy);
+            ctx.lineTo(width, gy);
+          }
+          ctx.stroke();
+
+          // Divider between Planform (left 58%) and Cross-Section (right 42%)
+          const splitX = width * 0.58;
+          ctx.strokeStyle = c.border;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(splitX, 16);
+          ctx.lineTo(splitX, height - 16);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Panel titles
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = c.muted;
+          ctx.fillText("PLANFORM (TOP VIEW)", 18, 24);
+          ctx.fillText("LOCAL AEROFOIL SECTION", splitX + 18, 24);
+
+          // Draw Planform
+          const pLeft = 36;
+          const pRight = splitX - 28;
+          const spanPx = Math.max(110, pRight - pLeft);
+          const chordScale = Math.min(height * 0.52, 130);
+          const topBase = height * 0.25;
+
+          const N = 64;
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const u = i / N;
+            const { le } = getPlanform(u, shape);
+            const sx = pLeft + u * spanPx;
+            const sy = topBase + le * chordScale;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          for (let i = N; i >= 0; i--) {
+            const u = i / N;
+            const { te } = getPlanform(u, shape);
+            const sx = pLeft + u * spanPx;
+            const sy = topBase + te * chordScale;
+            ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.fillStyle = c.drag;
+          ctx.globalAlpha = 0.14;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Draw faint spanwise ribs
+          ctx.strokeStyle = c.drag;
+          ctx.globalAlpha = 0.25;
+          ctx.lineWidth = 1;
+          for (let r = 1; r < 10; r++) {
+            const u = r / 10;
+            const rib = getPlanform(u, shape);
+            const rx = pLeft + u * spanPx;
+            ctx.beginPath();
+            ctx.moveTo(rx, topBase + rib.le * chordScale);
+            ctx.lineTo(rx, topBase + rib.te * chordScale);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+
+          // Active slice indicator line on planform
+          const sliceX = pLeft + station * spanPx;
+          const sliceY1 = topBase + pf.le * chordScale;
+          const sliceY2 = topBase + pf.te * chordScale;
+
+          ctx.strokeStyle = c.lift;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(sliceX, sliceY1);
+          ctx.lineTo(sliceX, sliceY2);
+          ctx.stroke();
+
+          ctx.fillStyle = c.lift;
+          ctx.beginPath();
+          ctx.arc(sliceX, sliceY1, 4, 0, Math.PI * 2);
+          ctx.arc(sliceX, sliceY2, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Span axis label
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = c.muted;
+          ctx.fillText("Root (0.0)", pLeft, height - 14);
+          ctx.fillText("Tip (1.0)", pRight - 46, height - 14);
+
+          // Draw Local Scaled Aerofoil Cross-Section on right panel
+          const rightW = width - splitX;
+          const maxFoilPx = Math.min(rightW - 56, 220);
+          const drawChord = Math.max(22, localChord * maxFoilPx);
+          const fStartX = splitX + (rightW - maxFoilPx) * 0.5 + pf.le * maxFoilPx * 0.35;
+          const fCenterY = height * 0.58;
+
+          // Chord baseline
+          ctx.strokeStyle = c.muted;
+          ctx.setLineDash([3, 3]);
+          ctx.globalAlpha = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(fStartX, fCenterY);
+          ctx.lineTo(fStartX + drawChord, fCenterY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+
+          // Build NACA 4-digit aerofoil with localCamber & localThick
+          const pPos = 0.38;
+          const upper = [];
+          const lower = [];
+          const camberLine = [];
+          const pts = 44;
+          for (let i = 0; i <= pts; i++) {
+            const beta = (Math.PI * i) / pts;
+            const x = 0.5 * (1 - Math.cos(beta));
+            const yt =
+              5 *
+              localThick *
+              (0.2969 * Math.sqrt(x) -
+                0.126 * x -
+                0.3516 * x * x +
+                0.2843 * x * x * x -
+                0.1015 * x * x * x * x);
+            let yc = 0;
+            let dyc = 0;
+            if (localCamber > 0.0001) {
+              if (x < pPos) {
+                yc = (localCamber / (pPos * pPos)) * (2 * pPos * x - x * x);
+                dyc = ((2 * localCamber) / (pPos * pPos)) * (pPos - x);
+              } else {
+                yc = (localCamber / ((1 - pPos) * (1 - pPos))) * (1 - 2 * pPos + 2 * pPos * x - x * x);
+                dyc = ((2 * localCamber) / ((1 - pPos) * (1 - pPos))) * (pPos - x);
+              }
+            }
+            const theta = Math.atan(dyc);
+            camberLine.push({ x: fStartX + x * drawChord, y: fCenterY - yc * drawChord * 1.4 });
+            upper.push({
+              x: fStartX + (x - yt * Math.sin(theta)) * drawChord,
+              y: fCenterY - (yc + yt * Math.cos(theta)) * drawChord * 1.4,
+            });
+            lower.push({
+              x: fStartX + (x + yt * Math.sin(theta)) * drawChord,
+              y: fCenterY - (yc - yt * Math.cos(theta)) * drawChord * 1.4,
+            });
+          }
+
+          ctx.beginPath();
+          upper.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          for (let i = lower.length - 1; i >= 0; i--) ctx.lineTo(lower[i].x, lower[i].y);
+          ctx.closePath();
+          ctx.fillStyle = c.teal;
+          ctx.globalAlpha = 0.22;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          // Camber line in vermilion
+          ctx.beginPath();
+          camberLine.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.strokeStyle = c.lift;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = c.muted;
+          ctx.fillText(`Section at y/b = ${station.toFixed(2)}`, splitX + 18, height - 14);
+        };
+
+        // Interactive hover/drag across planform panel
+        const updateFromPointer = (clientX) => {
+          const rect = wrap.getBoundingClientRect();
+          const splitX = width * 0.58;
+          const pLeft = 36;
+          const pRight = splitX - 28;
+          const relX = clientX - rect.left;
+          if (relX >= pLeft - 12 && relX <= pRight + 12) {
+            const u = Math.max(0.02, Math.min(0.96, (relX - pLeft) / Math.max(1, pRight - pLeft)));
+            stationInput.value = u.toFixed(2);
+            draw();
+          }
+        };
+
+        wrap.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "mouse" || e.buttons > 0) updateFromPointer(e.clientX);
+        });
+        wrap.addEventListener("pointerdown", (e) => updateFromPointer(e.clientX));
+
+        [stationInput, camberInput, thickInput].forEach((el) => el.addEventListener("input", draw));
+        shapeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            shapeBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            shape = btn.dataset.shape;
+            draw();
+          });
+        });
+
+        window.addEventListener("resize", resize);
+        window.addEventListener("themechange", draw);
+        resize();
+      })();
     </script>
   </body>
 </html>

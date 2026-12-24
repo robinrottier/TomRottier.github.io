@@ -1,60 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Media coverage and press interviews featuring Tom Rottier's biomechanics research."
+    />
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Media | Tom Rottier</title>
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="styles.css">
-</head>
+  <body>
+    <script src="nav.js"></script>
 
-<body>
+    <main>
+      <header class="article-header">
+        <span class="eyebrow">Press &amp; Interviews</span>
+        <h1>Media</h1>
+        <p class="lead" style="max-width: 62ch; margin-bottom: 0;">
+          Selected interviews, radio features, and science journalism covering my research.
+        </p>
+      </header>
 
-  <script src="nav.js"></script>
+      <div class="filter-bar">
+        <div class="pill-group" id="media-mode" role="group" aria-label="Filter media items">
+          <button class="pill-btn active" type="button" data-mode="featured">Featured</button>
+          <button class="pill-btn" type="button" data-mode="all">All Coverage</button>
+        </div>
 
-  <main>
-    <h1>media</h1>
-    <ul id="media"></ul>
-  </main>
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="media-search"
+            class="search-input"
+            placeholder="Search outlet, headline, date…"
+            aria-label="Search media coverage"
+          />
+        </div>
+      </div>
 
-  <script>
-    // Subset of ids from media.json to display, in order (leave empty [] to show all)
-    const selected = [
-      "physics-world",
-      "rte-radio-1",
-      "times-of-india",
-      "guardian",
-    ];
+      <div id="media-container" aria-live="polite">
+        <div class="media-grid" aria-hidden="true">
+          <div class="skeleton-box" style="height: 150px;"></div>
+          <div class="skeleton-box" style="height: 150px;"></div>
+          <div class="skeleton-box" style="height: 150px;"></div>
+          <div class="skeleton-box" style="height: 150px;"></div>
+        </div>
+      </div>
+    </main>
 
-    fetch("https://tomrottier.com/cv/media.json")
-      .then(response => {
-        if (!response.ok) throw new Error(response.statusText);
-        return response.json();
-      })
-      .then(items => {
-        const byId = Object.fromEntries(items.map(item => [item.id, item]));
-        const toShow = selected.length ? selected.map(id => byId[id]).filter(Boolean) : items;
-        const list = document.getElementById("media");
+    <script>
+      (() => {
+        // Subset of ids from media.json to display in Featured mode, in order
+        const selected = [
+          "physics-world",
+          "rte-radio-1",
+          "times-of-india",
+          "guardian",
+        ];
 
-        for (const item of toShow) {
-          const li = document.createElement("li");
+        const container = document.getElementById("media-container");
+        const modeBtns = document.querySelectorAll("#media-mode .pill-btn");
+        const searchInput = document.getElementById("media-search");
 
-          const link = document.createElement("a");
-          link.href = item.url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = item.title;
+        let allItems = [];
+        let mode = "featured";
 
-          li.append(link, ` — ${item.outlet} (${item.date})`);
-          list.appendChild(li);
-        }
-      })
-      .catch(() => {
-        document.getElementById("media").innerHTML = "<li>Could not load media.</li>";
-      });
-  </script>
+        const getHost = (url) => {
+          try {
+            return new URL(url).hostname.replace(/^www\./, "");
+          } catch (_) {
+            return "External link";
+          }
+        };
 
-</body>
+        const render = () => {
+          const byId = Object.fromEntries(allItems.map((item) => [item.id, item]));
+          const baseList =
+            mode === "featured" && selected.length
+              ? selected.map((id) => byId[id]).filter(Boolean)
+              : allItems;
 
+          const q = searchInput.value.trim().toLowerCase();
+          const filtered = q
+            ? baseList.filter((item) =>
+                `${item.title} ${item.outlet} ${item.date}`.toLowerCase().includes(q)
+              )
+            : baseList;
+
+          if (!filtered.length) {
+            container.innerHTML = "";
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = q
+              ? `No media items match "${q}".`
+              : "No media items to display.";
+            container.appendChild(empty);
+            return;
+          }
+
+          const grid = document.createElement("div");
+          grid.className = "media-grid";
+
+          for (const item of filtered) {
+            const card = document.createElement("a");
+            card.className = "media-card";
+            card.href = item.url;
+            card.target = "_blank";
+            card.rel = "noopener";
+
+            const meta = document.createElement("div");
+            meta.className = "media-meta";
+
+            const outlet = document.createElement("span");
+            outlet.className = "media-outlet";
+            outlet.textContent = item.outlet || "Press";
+
+            const date = document.createElement("span");
+            date.className = "media-date";
+            date.textContent = item.date || "";
+
+            meta.append(outlet, date);
+
+            const title = document.createElement("h2");
+            title.className = "media-title";
+            title.textContent = item.title || "Untitled";
+
+            const footer = document.createElement("div");
+            footer.className = "media-footer";
+            const hostSpan = document.createElement("span");
+            hostSpan.textContent = getHost(item.url);
+            const ctaSpan = document.createElement("span");
+            ctaSpan.textContent = "Read / Listen ↗";
+            footer.append(hostSpan, ctaSpan);
+
+            card.append(meta, title, footer);
+            grid.appendChild(card);
+          }
+
+          container.innerHTML = "";
+          container.appendChild(grid);
+        };
+
+        const loadMedia = () => {
+          container.innerHTML = `
+            <div class="media-grid" aria-hidden="true">
+              <div class="skeleton-box" style="height: 150px;"></div>
+              <div class="skeleton-box" style="height: 150px;"></div>
+              <div class="skeleton-box" style="height: 150px;"></div>
+              <div class="skeleton-box" style="height: 150px;"></div>
+            </div>
+          `;
+
+          fetch("https://tomrottier.com/cv/media.json")
+            .then((response) => {
+              if (!response.ok) throw new Error(response.statusText);
+              return response.json();
+            })
+            .then((items) => {
+              allItems = Array.isArray(items) ? items : [];
+              const featBtn = document.querySelector('[data-mode="featured"]');
+              const allBtn = document.querySelector('[data-mode="all"]');
+              const byId = Object.fromEntries(allItems.map((i) => [i.id, i]));
+              const featCount = selected.filter((id) => byId[id]).length;
+              if (featBtn) featBtn.textContent = `Featured (${featCount})`;
+              if (allBtn) allBtn.textContent = `All Coverage (${allItems.length})`;
+              render();
+            })
+            .catch(() => {
+              container.innerHTML = `
+                <div class="empty-state">
+                  <p style="margin-bottom: 1rem;">Could not load media coverage right now.</p>
+                  <button class="btn btn-sm" id="retry-media" type="button">Try again</button>
+                </div>
+              `;
+              const retryBtn = document.getElementById("retry-media");
+              if (retryBtn) retryBtn.addEventListener("click", loadMedia);
+            });
+        };
+
+        modeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modeBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            mode = btn.dataset.mode;
+            render();
+          });
+        });
+
+        searchInput.addEventListener("input", render);
+        loadMedia();
+      })();
+    </script>
+  </body>
 </html>

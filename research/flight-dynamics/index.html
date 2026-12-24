@@ -3,55 +3,593 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flight dynamics | Tom Rottier</title>
+    <title>Flight dynamics of unpowered avian landings | Tom Rottier</title>
+    <meta
+      name="description"
+      content="Flight dynamics of unpowered avian landings — physics, free-body diagram, and interactive flare-landing simulator by Tom Rottier."
+    />
     <link rel="icon" href="../../images/favicon.ico" />
     <link rel="stylesheet" href="../../styles.css" />
   </head>
 
   <body>
     <script src="../../nav.js"></script>
-    <main>
-      <h1>flight dynamics of unpowered avian landings</h1>
-      <p>
-        How slow can unpowered (e.g. gliding) birds land?
-        A bird must slow down before landing from flight, but slowing down reduces the capacity for a gliding bird to control itself.
-        Does this make landing without flapping impossible?
-        Most birds will use some amount of flapping to land, but other birds can <a href="https://doi.org/10.1038/s41586-022-04861-4">land without flapping at all.</a>
-        But can all birds do this?
-      </p>
 
-      <p>
-        It turns out that it is possible for <i>any</i> unpowered flier to land at zero speed, provided they can reach a vertical flight path.
-        As any flier slows downs the magnitude of the aerodynamic forces become less and less.
-        For landing at zero speed the aerodynamic forces become negligible and the flier is effectively a projectile.
-        And the only way for a projectile to reach zero speed is by travelling vertically upwards.
-      </p>
+    <main class="prose-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../../research.html">Research</a>
+        <span>/</span>
+        <span>Flight dynamics</span>
+      </nav>
 
-      <p>
-        Achieving a vertical flight path requires a large amount of lift.
-        Lift turns the flight path upwards but is resisted by gravity trying to pull it downwards.
-        The more vertical the flight path becomes, the more the flier slows down and as a result the less lift is produced.
-        To attain a vertical flight path requires very large initial speeds, producing lots of lift.
-        The fast speeds initially also mean that a lot of distance is covered.
-      </p>
+      <header class="article-header">
+        <span class="eyebrow">Avian Flight Mechanics</span>
+        <h1>Flight dynamics of unpowered avian landings</h1>
+        <div class="article-meta">
+          <span class="tag tag-lift">Unpowered Gliding</span>
+          <span class="tag tag-flow">Flight Dynamics</span>
+          <a class="tag" href="https://doi.org/10.1098/rspa.2026.0103" target="_blank" rel="noopener" style="text-decoration: none;">
+            Proceedings of the Royal Society A ↗
+          </a>
+        </div>
+      </header>
 
-      <p>
-        So while in theory it is possible for all birds to land without flapping their wings, the fast initial speeds and large distances travelled may make this an unfavourable strategy.
-        Instead, birds may chose to expend more energy than is necessary to land and flap their wings, reducing the speeds and distance travelled.
-      </p>
+      <article class="article-body">
+        <p class="lead">
+          How slow can unpowered (e.g. gliding) birds land? A bird must slow down before landing from flight, but slowing down reduces the capacity for a gliding bird to control itself. Does this make landing without flapping impossible? Most birds will use some amount of flapping to land, but other birds can <a href="https://doi.org/10.1038/s41586-022-04861-4" target="_blank" rel="noopener">land without flapping at all</a>. But can all birds do this?
+        </p>
 
-      <p>
-        The slower the landing speed, the less leg muscle is needed to absorb the remaining energy and the less thick the leg bones need to be.
-        This ultimately leads to reduced leg mass which can improve flight performance and
-        efficiency.
-        Birds may therefore want to reduce the leg mass, but in doing so must still be able to land safely.
-        The landing therefore imposes physical constraints on birds any may have shaped their evolution.
-      </p>
+        <!-- Interactive Gliding Flare Simulator -->
+        <section class="lab-panel" style="margin: 2rem 0;" aria-label="Interactive unpowered avian landing trajectory simulator">
+          <div class="lab-header">
+            <span class="lab-title-group">
+              <span class="lab-indicator" id="fd-indicator"></span>
+              <span>UNPOWERED FLARE SIMULATOR · 2D POINT-MASS GLIDER</span>
+            </span>
+            <div class="btn-group" style="gap: 0.4rem;">
+              <button class="btn btn-sm" id="fd-replay" type="button">Replay</button>
+              <button class="btn btn-sm" id="fd-pause" type="button">Pause</button>
+            </div>
+          </div>
 
-      <p>
-        To read more see the paper published in <a href="https://doi.org/10.1098/rspa.2026.0103">Proceedings of the Royal Society A</a>.
-      </p>
+          <div class="lab-canvas-wrap" id="fd-wrap" style="height: 330px; cursor: default;">
+            <canvas id="fd-canvas" aria-label="Simulated unpowered avian landing trajectory with lift, drag, and weight force vectors"></canvas>
+            <div class="canvas-hint" id="fd-outcome-badge">Computing trajectory…</div>
+          </div>
 
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Min Speed</span>
+              <span class="telemetry-value good" id="fd-vmin">0.0 m/s</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Peak Path γ</span>
+              <span class="telemetry-value" id="fd-gmax">0°</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Distance Δx</span>
+              <span class="telemetry-value drag" id="fd-dx">0.0 m</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Height Gain Δz</span>
+              <span class="telemetry-value lift" id="fd-dz">0.0 m</span>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-field">
+              <label class="control-label" for="fd-v0">
+                <span>Initial speed (v₀)</span>
+                <strong id="fd-v0-val">14.0 m/s</strong>
+              </label>
+              <input type="range" id="fd-v0" min="6.5" max="22" step="0.5" value="14" />
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="fd-cl">
+                <span>Max lift coeff. (C_L)</span>
+                <strong id="fd-cl-val">1.60</strong>
+              </label>
+              <input type="range" id="fd-cl" min="0.8" max="2.2" step="0.05" value="1.6" />
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="fd-gamma">
+                <span>Entry glide angle (γ₀)</span>
+                <strong id="fd-gamma-val">-15°</strong>
+              </label>
+              <input type="range" id="fd-gamma" min="-35" max="0" step="1" value="-15" />
+            </div>
+
+            <div style="flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+              <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted); margin-right: 0.25rem;">Presets:</span>
+              <button class="pill-btn" type="button" data-preset="low">Too slow (stalls short)</button>
+              <button class="pill-btn active" type="button" data-preset="zero">Vertical zero-speed perch</button>
+              <button class="pill-btn" type="button" data-preset="fast">High-speed long flare</button>
+            </div>
+          </div>
+        </section>
+
+        <p>
+          It turns out that it is possible for <em>any</em> unpowered flier to land at zero speed, provided they can reach a vertical flight path. As any flier slows down the magnitude of the aerodynamic forces become less and less. For landing at zero speed the aerodynamic forces become negligible and the flier is effectively a projectile. And the only way for a projectile to reach zero speed is by travelling vertically upwards.
+        </p>
+
+        <figure class="figure-card reveal">
+          <div class="figure-stage">
+            <img
+              src="fbd.svg"
+              alt="Free-body diagram showing lift L, drag D, weight mg, velocity v, flight-path angle gamma, and angle of attack alpha"
+              width="340"
+              data-zoomable
+              data-caption="Free-body diagram of an unpowered gliding bird: Lift (L, red) acts perpendicular to the velocity vector v to turn the flight path upward against gravity (mg), while Drag (D, blue) opposes motion."
+            />
+            <span class="figure-zoom-badge">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Fig. 1</strong> Free-body diagram of an unpowered flier: lift (<span style="color: var(--accent); font-weight: 600;">L</span>) rotates the flight-path angle (γ) upwards, drag (<span style="color: var(--accent-blue); font-weight: 600;">D</span>) decelerates the bird, and weight (<strong>mg</strong>) pulls the path downwards.
+          </figcaption>
+        </figure>
+
+        <p>
+          Achieving a vertical flight path requires a large amount of lift. Lift turns the flight path upwards but is resisted by gravity trying to pull it downwards. The more vertical the flight path becomes, the more the flier slows down and as a result the less lift is produced. To attain a vertical flight path requires very large initial speeds, producing lots of lift. The fast speeds initially also mean that a lot of distance is covered.
+        </p>
+
+        <div class="insight-callout reveal">
+          <h3>Physical Trade-off</h3>
+          <p>
+            While in theory it is possible for all birds to land without flapping their wings, the fast initial speeds and large distances travelled may make this an unfavourable strategy. Instead, birds may choose to expend more energy than is necessary to land and flap their wings, reducing the speeds and distance travelled.
+          </p>
+        </div>
+
+        <p>
+          The slower the landing speed, the less leg muscle is needed to absorb the remaining energy and the less thick the leg bones need to be. This ultimately leads to reduced leg mass which can improve flight performance and efficiency. Birds may therefore want to reduce the leg mass, but in doing so must still be able to land safely. The landing therefore imposes physical constraints on birds and may have shaped their evolution.
+        </p>
+
+        <div class="btn-group" style="margin-top: 2rem;">
+          <a class="btn btn-primary" href="https://doi.org/10.1098/rspa.2026.0103" target="_blank" rel="noopener">
+            Read paper in Proceedings of the Royal Society A ↗
+          </a>
+          <a class="btn" href="https://doi.org/10.1038/s41586-022-04861-4" target="_blank" rel="noopener">
+            Related Harris's hawk landing study (Nature) ↗
+          </a>
+        </div>
+      </article>
+
+      <nav class="project-pager" aria-label="Project navigation">
+        <a class="pager-link" href="../../research.html">
+          <span class="pager-dir">← Back to overview</span>
+          <span class="pager-name">All Research Projects</span>
+        </a>
+        <a class="pager-link" href="../wing-modelling/index.html" style="text-align: right;">
+          <span class="pager-dir">Next project →</span>
+          <span class="pager-name">Wing modelling &amp; aerodynamics</span>
+        </a>
+      </nav>
     </main>
+
+    <script>
+      (() => {
+        const canvas = document.getElementById("fd-canvas");
+        const wrap = document.getElementById("fd-wrap");
+        const ctx = canvas.getContext("2d");
+
+        const v0Input = document.getElementById("fd-v0");
+        const clInput = document.getElementById("fd-cl");
+        const gInput = document.getElementById("fd-gamma");
+        const v0Val = document.getElementById("fd-v0-val");
+        const clVal = document.getElementById("fd-cl-val");
+        const gVal = document.getElementById("fd-gamma-val");
+
+        const vminEl = document.getElementById("fd-vmin");
+        const gmaxEl = document.getElementById("fd-gmax");
+        const dxEl = document.getElementById("fd-dx");
+        const dzEl = document.getElementById("fd-dz");
+        const badgeEl = document.getElementById("fd-outcome-badge");
+        const indicatorEl = document.getElementById("fd-indicator");
+
+        const replayBtn = document.getElementById("fd-replay");
+        const pauseBtn = document.getElementById("fd-pause");
+        const presetBtns = document.querySelectorAll("[data-preset]");
+
+        let width = 760;
+        let height = 330;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const resize = () => {
+          const rect = wrap.getBoundingClientRect();
+          width = Math.max(300, rect.width);
+          height = Math.max(260, rect.height);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        // Physics constants (representative medium gliding bird, wing loading ~34 N/m^2)
+        const G = 9.81;
+        const RHO = 1.225;
+        const M_OVER_S = 3.5; // kg / m^2
+        const CD0 = 0.032;
+        const K_IND = 0.065;
+
+        let trajectory = [];
+        let simStats = {};
+        let playIndex = 0;
+        let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        pauseBtn.textContent = playing ? "Pause" : "Play";
+
+        const simulate = () => {
+          const v0 = parseFloat(v0Input.value);
+          const clMax = parseFloat(clInput.value);
+          const gamma0Deg = parseFloat(gInput.value);
+
+          v0Val.textContent = `${v0.toFixed(1)} m/s`;
+          clVal.textContent = clMax.toFixed(2);
+          gVal.textContent = `${gamma0Deg}°`;
+
+          let x = 0;
+          let z = 0;
+          let v = v0;
+          let gamma = (gamma0Deg * Math.PI) / 180;
+          const dt = 0.008;
+          const pts = [];
+
+          let reachedVertical = false;
+          let minV = v;
+          let maxGamma = gamma;
+          let minVIdx = 0;
+
+          const deriv = (state) => {
+            const [sx, sz, sv, sg] = state;
+            const vSafe = Math.max(sv, 0.05);
+            // Smoothly taper lift to 0 once flight path nears vertical (88-90 deg)
+            const verticalFactor = sg >= (88 * Math.PI) / 180 ? 0 : Math.min(1, ((89.5 * Math.PI) / 180 - sg) / 0.12);
+            const cl = clMax * Math.max(0, verticalFactor);
+            const cd = CD0 + K_IND * cl * cl;
+            const q = (0.5 * RHO * vSafe * vSafe) / M_OVER_S;
+            const liftAcc = q * cl;
+            const dragAcc = q * cd;
+
+            const dx = sv * Math.cos(sg);
+            const dz = sv * Math.sin(sg);
+            const dv = -dragAcc - G * Math.sin(sg);
+            const dgamma = (liftAcc - G * Math.cos(sg)) / vSafe;
+            return [dx, dz, dv, dgamma, liftAcc, dragAcc];
+          };
+
+          for (let step = 0; step < 520; step++) {
+            const k1 = deriv([x, z, v, gamma]);
+            pts.push({
+              x,
+              z,
+              v,
+              gamma,
+              liftAcc: k1[4],
+              dragAcc: k1[5],
+              t: step * dt,
+            });
+
+            if (v < minV) {
+              minV = v;
+              minVIdx = pts.length - 1;
+            }
+            if (gamma > maxGamma) maxGamma = gamma;
+            if (gamma >= (86.5 * Math.PI) / 180) reachedVertical = true;
+
+            // Stop when bird comes to rest at apex or pitches sharply downward after failing
+            if (v <= 0.18) break;
+            if (reachedVertical && k1[2] < 0 && v < 0.35) break;
+            if (!reachedVertical && step > 25 && gamma < maxGamma - 0.55 && v > minV + 0.6) break;
+            if (gamma < -1.25) break;
+
+            // RK4 integration step
+            const s1 = [x, z, v, gamma];
+            const k2 = deriv([
+              s1[0] + 0.5 * dt * k1[0],
+              s1[1] + 0.5 * dt * k1[1],
+              Math.max(0.05, s1[2] + 0.5 * dt * k1[2]),
+              s1[3] + 0.5 * dt * k1[3],
+            ]);
+            const k3 = deriv([
+              s1[0] + 0.5 * dt * k2[0],
+              s1[1] + 0.5 * dt * k2[1],
+              Math.max(0.05, s1[2] + 0.5 * dt * k2[2]),
+              s1[3] + 0.5 * dt * k2[3],
+            ]);
+            const k4 = deriv([
+              s1[0] + dt * k3[0],
+              s1[1] + dt * k3[1],
+              Math.max(0.05, s1[2] + dt * k3[2]),
+              s1[3] + dt * k3[3],
+            ]);
+
+            x += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+            z += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+            v = Math.max(0, v + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]));
+            gamma += (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+          }
+
+          trajectory = pts;
+          const endPt = pts[minVIdx] || pts[pts.length - 1];
+          const maxGammaDeg = (maxGamma * 180) / Math.PI;
+          const zeroSpeed = minV < 0.8 && maxGammaDeg > 82;
+
+          simStats = {
+            minV,
+            maxGammaDeg,
+            dx: endPt.x,
+            dz: endPt.z,
+            minVIdx,
+            zeroSpeed,
+            v0,
+          };
+
+          vminEl.textContent = `${minV.toFixed(2)} m/s`;
+          vminEl.className = `telemetry-value ${zeroSpeed ? "good" : "lift"}`;
+          gmaxEl.textContent = `${maxGammaDeg.toFixed(1)}°`;
+          dxEl.textContent = `${endPt.x.toFixed(1)} m`;
+          dzEl.textContent = `${endPt.z >= 0 ? "+" : ""}${endPt.z.toFixed(1)} m`;
+
+          if (zeroSpeed) {
+            badgeEl.textContent = `Vertical flare achieved · perch at ${minV.toFixed(1)} m/s`;
+            indicatorEl.style.background = "var(--accent-teal)";
+          } else {
+            badgeEl.textContent = `Insufficient lift to reach vertical · min speed ${minV.toFixed(1)} m/s`;
+            indicatorEl.style.background = "var(--accent)";
+          }
+
+          playIndex = playing ? 0 : minVIdx;
+        };
+
+        const getColors = () => {
+          const s = getComputedStyle(document.documentElement);
+          return {
+            bg: s.getPropertyValue("--canvas-bg").trim() || "#fcfbf8",
+            grid: s.getPropertyValue("--canvas-grid").trim() || "rgba(20,25,35,0.06)",
+            ink: s.getPropertyValue("--ink").trim() || "#141923",
+            muted: s.getPropertyValue("--ink-muted").trim() || "#687387",
+            lift: s.getPropertyValue("--accent").trim() || "#c9422c",
+            drag: s.getPropertyValue("--accent-blue").trim() || "#2563a8",
+            teal: s.getPropertyValue("--accent-teal").trim() || "#0f766e",
+          };
+        };
+
+        const drawVector = (x1, y1, dx, dy, color, label) => {
+          const len = Math.hypot(dx, dy);
+          if (len < 4) return;
+          const x2 = x1 + dx;
+          const y2 = y1 + dy;
+          const ang = Math.atan2(dy, dx);
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          const head = 7;
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+          ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillText(label, x2 + Math.cos(ang) * 9 - 4, y2 + Math.sin(ang) * 11 + 4);
+          ctx.restore();
+        };
+
+        const drawFrame = () => {
+          const c = getColors();
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(0, 0, width, height);
+
+          if (!trajectory.length) {
+            requestAnimationFrame(drawFrame);
+            return;
+          }
+
+          // Compute world bounds with comfortable padding
+          let minX = 0, maxX = 10, minZ = -2, maxZ = 6;
+          for (const p of trajectory) {
+            if (p.x < minX) minX = p.x;
+            if (p.x > maxX) maxX = p.x;
+            if (p.z < minZ) minZ = p.z;
+            if (p.z > maxZ) maxZ = p.z;
+          }
+          const pad = 48;
+          const worldW = Math.max(8, maxX - minX + 3);
+          const worldH = Math.max(5, maxZ - minZ + 2.5);
+          const scale = Math.min((width - pad * 2) / worldW, (height - pad * 2) / worldH);
+
+          const toScreen = (wx, wz) => ({
+            sx: pad + (wx - minX + 1) * scale,
+            sy: height - pad - (wz - minZ + 0.8) * scale,
+          });
+
+          // Metric grid (every 2 m or 5 m depending on scale)
+          const gridMeters = scale < 18 ? 5 : 2;
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let mx = Math.floor(minX / gridMeters) * gridMeters; mx <= maxX + gridMeters; mx += gridMeters) {
+            const p = toScreen(mx, 0);
+            ctx.moveTo(p.sx, 0);
+            ctx.lineTo(p.sx, height);
+          }
+          for (let mz = Math.floor(minZ / gridMeters) * gridMeters; mz <= maxZ + gridMeters; mz += gridMeters) {
+            const p = toScreen(0, mz);
+            ctx.moveTo(0, p.sy);
+            ctx.lineTo(width, p.sy);
+          }
+          ctx.stroke();
+
+          // Entry altitude reference line
+          const z0Line = toScreen(0, 0);
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = c.muted;
+          ctx.globalAlpha = 0.38;
+          ctx.beginPath();
+          ctx.moveTo(0, z0Line.sy);
+          ctx.lineTo(width, z0Line.sy);
+          ctx.stroke();
+          ctx.restore();
+
+          // Draw full faint preview path
+          ctx.beginPath();
+          trajectory.forEach((pt, idx) => {
+            const s = toScreen(pt.x, pt.z);
+            if (idx === 0) ctx.moveTo(s.sx, s.sy);
+            else ctx.lineTo(s.sx, s.sy);
+          });
+          ctx.strokeStyle = c.muted;
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          // Draw speed-colored active trajectory up to playIndex
+          const curIdx = Math.min(Math.floor(playIndex), trajectory.length - 1);
+          for (let i = 1; i <= curIdx; i++) {
+            const a = toScreen(trajectory[i - 1].x, trajectory[i - 1].z);
+            const b = toScreen(trajectory[i].x, trajectory[i].z);
+            const ratio = Math.min(1, trajectory[i].v / Math.max(simStats.v0, 1));
+            // Interpolate slow (teal) -> fast (lift vermilion)
+            ctx.strokeStyle = ratio > 0.55 ? c.lift : ratio > 0.2 ? c.drag : c.teal;
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+            ctx.stroke();
+          }
+
+          // Mark minimum-speed / perch point
+          const minPt = trajectory[simStats.minVIdx];
+          if (minPt) {
+            const ms = toScreen(minPt.x, minPt.z);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(ms.sx, ms.sy, 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = simStats.zeroSpeed ? c.teal : c.lift;
+            ctx.globalAlpha = 0.25;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = simStats.zeroSpeed ? c.teal : c.lift;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = simStats.zeroSpeed ? c.teal : c.lift;
+            ctx.fillText(
+              simStats.zeroSpeed ? `Perch (v=${minPt.v.toFixed(1)} m/s)` : `Min v=${minPt.v.toFixed(1)} m/s`,
+              ms.sx + 10,
+              ms.sy - 8
+            );
+            ctx.restore();
+          }
+
+          // Current bird state + scaled force vectors
+          const cur = trajectory[curIdx];
+          const pos = toScreen(cur.x, cur.z);
+
+          // Force vector scaling (px per m/s^2)
+          const fScale = 1.85;
+          // Lift is perpendicular to velocity (pointing left of velocity in screen space -> (-sin γ, -cos γ))
+          const liftDx = -Math.sin(cur.gamma) * Math.min(cur.liftAcc * fScale, 82);
+          const liftDy = -Math.cos(cur.gamma) * Math.min(cur.liftAcc * fScale, 82);
+          // Drag opposes velocity
+          const dragDx = -Math.cos(cur.gamma) * Math.min(cur.dragAcc * fScale * 2.2, 60);
+          const dragDy = Math.sin(cur.gamma) * Math.min(cur.dragAcc * fScale * 2.2, 60);
+          // Gravity downward
+          const gravDy = G * fScale * 2.1;
+
+          drawVector(pos.sx, pos.sy, liftDx, liftDy, c.lift, "L");
+          drawVector(pos.sx, pos.sy, dragDx, dragDy, c.drag, "D");
+          drawVector(pos.sx, pos.sy, 0, gravDy, c.muted, "mg");
+
+          // Bird body/wing glyph aligned with flight-path angle
+          ctx.save();
+          ctx.translate(pos.sx, pos.sy);
+          ctx.rotate(-cur.gamma);
+          ctx.fillStyle = c.ink;
+          ctx.beginPath();
+          ctx.moveTo(13, 0);
+          ctx.quadraticCurveTo(2, -6.5, -12, -2);
+          ctx.quadraticCurveTo(-5, 1.5, -11, 5);
+          ctx.quadraticCurveTo(3, 4.5, 13, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Live speed pill bottom-left
+          ctx.font = '500 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = c.muted;
+          ctx.fillText(
+            `t = ${cur.t.toFixed(2)} s   v = ${cur.v.toFixed(1)} m/s   γ = ${((cur.gamma * 180) / Math.PI).toFixed(0)}°   grid = ${gridMeters} m`,
+            14,
+            height - 12
+          );
+
+          if (playing) {
+            playIndex += 1.45;
+            if (playIndex >= trajectory.length + 55) {
+              playIndex = 0;
+            }
+          }
+          requestAnimationFrame(drawFrame);
+        };
+
+        // Events
+        [v0Input, clInput, gInput].forEach((el) => {
+          el.addEventListener("input", () => {
+            presetBtns.forEach((b) => b.classList.remove("active"));
+            simulate();
+          });
+        });
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            presetBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const p = btn.dataset.preset;
+            if (p === "low") {
+              v0Input.value = "8.5";
+              clInput.value = "1.25";
+              gInput.value = "-18";
+            } else if (p === "zero") {
+              v0Input.value = "14";
+              clInput.value = "1.6";
+              gInput.value = "-15";
+            } else if (p === "fast") {
+              v0Input.value = "20";
+              clInput.value = "1.5";
+              gInput.value = "-10";
+            }
+            simulate();
+          });
+        });
+
+        replayBtn.addEventListener("click", () => {
+          playIndex = 0;
+          playing = true;
+          pauseBtn.textContent = "Pause";
+        });
+
+        pauseBtn.addEventListener("click", () => {
+          playing = !playing;
+          pauseBtn.textContent = playing ? "Pause" : "Play";
+        });
+
+        simulate();
+        requestAnimationFrame(drawFrame);
+      })();
+    </script>
   </body>
 </html>
