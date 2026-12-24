@@ -36,6 +36,12 @@
     if (path.endsWith("/media.html") || path.endsWith("/media")) {
       return "media";
     }
+    if (path.endsWith("/cv.html") || path.endsWith("/cv")) {
+      return "cv";
+    }
+    if (path.endsWith("/contact.html") || path.endsWith("/contact")) {
+      return "contact";
+    }
     return "about";
   };
   const active = getActiveSection();
@@ -64,12 +70,13 @@
         <a class="nav-link ${active === "research" ? "active" : ""}" href="${root}research.html">Research</a>
         <a class="nav-link ${active === "publications" ? "active" : ""}" href="${root}publications.html">Publications</a>
         <a class="nav-link ${active === "media" ? "active" : ""}" href="${root}media.html">Media</a>
+        <a class="nav-link ${active === "cv" ? "active" : ""}" href="${root}cv.html">CV</a>
+        <a class="nav-link ${active === "contact" ? "active" : ""}" href="${root}contact.html">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="nav-ext" href="https://tomrottier.com/cv/cv.pdf" target="_blank" rel="noopener">CV ↗</a>
-        <a class="nav-ext" href="https://github.com/tomrottier" target="_blank" rel="noopener">GitHub</a>
-        <a class="nav-ext" href="mailto:tomrottier@outlook.com">Email</a>
+        <a class="nav-ext" href="${root}files/Tom-Rottier-CV.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
+        <a class="nav-ext" href="https://github.com/TomRottier" target="_blank" rel="noopener">GitHub</a>
 
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -101,10 +108,14 @@
     <a class="${active === "research" ? "active" : ""}" href="${root}research.html">Research</a>
     <a class="${active === "publications" ? "active" : ""}" href="${root}publications.html">Publications</a>
     <a class="${active === "media" ? "active" : ""}" href="${root}media.html">Media</a>
+    <a class="${active === "cv" ? "active" : ""}" href="${root}cv.html">CV</a>
+    <a class="${active === "contact" ? "active" : ""}" href="${root}contact.html">Contact</a>
     <div class="mobile-drawer-sep"></div>
-    <a href="https://tomrottier.com/cv/cv.pdf" target="_blank" rel="noopener">CV <span>↗</span></a>
-    <a href="https://github.com/tomrottier" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-    <a href="mailto:tomrottier@outlook.com">Email <span>tomrottier@outlook.com</span></a>
+    <a href="${root}files/Tom-Rottier-CV.pdf" target="_blank" rel="noopener">CV PDF <span>↗</span></a>
+    <a href="https://scholar.google.com/citations?user=XqSKilgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span>↗</span></a>
+    <a href="https://www.researchgate.net/profile/Tom-Rottier-2" target="_blank" rel="noopener">ResearchGate <span>↗</span></a>
+    <a href="https://orcid.org/0000-0002-2679-0966" target="_blank" rel="noopener">ORCID <span>↗</span></a>
+    <a href="https://github.com/TomRottier" target="_blank" rel="noopener">GitHub <span>↗</span></a>
   `;
 
   const fragment = document.createDocumentFragment();
@@ -196,9 +207,12 @@
             <a href="${root}research.html">Research</a>
             <a href="${root}publications.html">Publications</a>
             <a href="${root}media.html">Media</a>
-            <a href="https://tomrottier.com/cv/cv.pdf" target="_blank" rel="noopener">CV</a>
-            <a href="https://github.com/tomrottier" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:tomrottier@outlook.com">Email</a>
+            <a href="${root}cv.html">CV</a>
+            <a href="${root}contact.html">Contact</a>
+            <a href="https://scholar.google.com/citations?user=XqSKilgAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+            <a href="https://www.researchgate.net/profile/Tom-Rottier-2" target="_blank" rel="noopener">ResearchGate</a>
+            <a href="https://orcid.org/0000-0002-2679-0966" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://github.com/TomRottier" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       `;
